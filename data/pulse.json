@@ -1,5 +1,1608 @@
 [
   {
+    "id": "CVE-2026-154483",
+    "description": "Clone versions before 0.53 for Perl read freed memory when a tied FETCH run during the clone unties the variable being cloned.\n\nClone recursively copies Perl data structures.\n\nTo copy a tied variable, clone clones its tie object and then goes on reading the variable's tie magic. Cloning the tie object can run perl code, such as the FETCH of a tied scalar it refers to. If that code unties the variable, perl frees the magic and clone reads freed memory, which can crash the process.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:49.657"
+  },
+  {
+    "id": "CVE-2026-154241",
+    "description": "HTTP::Message::Signature versions from 0.2.1 before 0.2.4 for Perl accept an expired signature when its label is not the first in the Signature-Input header.\n\nHTTP::Message::Signature verifies HTTP Message Signatures (RFC 9421).\n\ncheck_signature reads the expires parameter from the first Signature-Input member, not from the member for the label being verified. A client can place a member without an expires parameter in front of an expired signature, and the expiry test passes.\n\nAn attacker holding a captured signed request can replay it after its signature has expired.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:49.520"
+  },
+  {
+    "id": "CVE-2026-154240",
+    "description": "HTTP::Message::Signature versions from 0.0.3 before 0.2.4 for Perl include unescaped component names from the Signature-Input header in error messages.\n\nHTTP::Message::Signature verifies HTTP Message Signatures (RFC 9421).\n\nCovered component names are not required to be strings or tokens, so a client can send one as a byte sequence containing newlines or other control characters. The name appears unescaped in error messages, such as the one for an unsupported component, which are raised before the signature is checked.\n\nThis is an incomplete fix for CVE-2026-147788, which escaped key ids and query parameter names in version 0.2.1.\n\nA remote client without a valid signature can insert misleading text into logs that record these errors.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:49.390"
+  },
+  {
+    "id": "CVE-2026-154239",
+    "description": "HTTP::Message::Signature versions from 0.1.0 before 0.2.4 for Perl let one request choose the signature label verified for later requests that share an options hash.\n\nHTTP::Message::Signature verifies HTTP Message Signatures (RFC 9421).\n\nWhen the options hash passed to verify or check_signature has no label, the first label in the request's Signature-Input header is written into it. An application that reuses one hash across requests checks every later request against the stored label.\n\nA remote client without a valid signature can set the stored label so that validly signed requests from other clients are refused.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:49.263"
+  },
+  {
+    "id": "CVE-2026-154160",
+    "description": "A vulnerability was identified in D-Link DIR-615 5.11RU. This vulnerability affects the function FUN_0042cf54 of the file /sbin/httpd of the component HTTP Request Handler. The manipulation of the argument SOAPAction leads to buffer overflow. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.",
+    "severity": "Critical",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:49.007"
+  },
+  {
+    "id": "CVE-2026-151082",
+    "description": "Clone versions from 0.48_02 before 0.53 for Perl leak memory when cloning data with weak reference cycles dies part way.\n\nClone recursively copies Perl data structures.\n\nclone makes each weak reference in the copy strong and weakens them all once the copy is complete. If the clone dies part way, for example in a tied FETCH, that step never runs, so a cycle that is weak in the source is strong in the partial copy and is never freed.\n\nEach failed clone leaks its partial copy, so repeated failures can grow memory without bound.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:48.497"
+  },
+  {
+    "id": "CVE-2026-151081",
+    "description": "Clone versions from 0.48_02 before 0.53 for Perl loop until memory is exhausted when cloning a threads::shared hash that refers to itself.\n\nClone recursively copies Perl data structures.\n\nclone reads threads::shared data through its tie, and each read of a shared reference returns a new proxy. Copied data is recorded by address, so a shared hash met again is never recognised and a cycle through shared data is followed without end.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:48.393"
+  },
+  {
+    "id": "CVE-2026-151080",
+    "description": "Clone versions from 0.50_01 before 0.53 for Perl allow memory exhaustion by copying a scalar held in many slots once per slot past the recursion limit.\n\nClone recursively copies Perl data structures.\n\nPast the recursion limit, clone copies each plain scalar without checking whether it has already copied it. A scalar held in N slots becomes N separate scalars, and the clone no longer shares it the way the source does.\n\nA structure holding one large string in many slots makes a clone many times its size, which can exhaust memory.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:48.287"
+  },
+  {
+    "id": "CVE-2026-151079",
+    "description": "Clone versions from 0.48_07 before 0.53 for Perl read freed memory when a tied FETCH changes the hash being cloned.\n\nClone recursively copies Perl data structures.\n\nclone copies a hash by walking its entries and cloning each value before it reads the entry's key. Cloning the value can run a tied FETCH. A FETCH that clears or rebuilds the source hash frees the entry and its key before they are read. From version 0.50, past the recursion limit, a FETCH that lists the hash restarts the walk, which then never ends.\n\nThe copy can get a key read from freed memory or a value stored under the wrong key, or the process can crash.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:48.180"
+  },
+  {
+    "id": "CVE-2026-151078",
+    "description": "Clone versions before 0.53 for Perl give new data a stale clone when a tied FETCH frees data already cloned and the new data reuses its address.\n\nClone recursively copies Perl data structures.\n\nclone records each copied source by its address and holds a reference to the copy but not to the source. If perl code run during the clone, such as a tied FETCH, frees a recorded source, data allocated later at the same address is given the earlier clone.\n\nThe clone can hold another record's data, or a value of another type where the source has a hash or scalar. A FETCH that frees a container clone is still walking may also cause reads of freed memory.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:48.070"
+  },
+  {
+    "id": "CVE-2026-151077",
+    "description": "Clone versions before 0.53 for Perl leave data held in threads::shared arrays shared with the clone, so writes to the clone change the original.\n\nClone recursively copies Perl data structures.\n\nAn element of a threads::shared array, or a shared element passed to clone directly, is read through a proxy. clone does not copy the hash, array or object such an element refers to, so the clone refers to the shared original. Past the recursion limit, an element of a shared array is kept in the clone as the proxy itself, which does not keep the array alive.\n\nWrites through the clone change the shared original in every thread. Once the shared array is freed, the clone reads and writes freed memory.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.960"
+  },
+  {
+    "id": "CVE-2026-149337",
+    "description": "Joomla Extension - joomboost.com - Member impersonation through posted user id in JoomCRM extension 1.0.0-6.4.9 - Actions used a user id from the request instead of the logged-in user, allowing members to perform actions in the name of other members.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.840"
+  },
+  {
+    "id": "CVE-2026-149336",
+    "description": "Joomla Extension - joomboost.com - Missing authorization in item, note, conversation and report actions in JoomCRM extension 1.0.0-6.4.9 - Save, trash, share and inline edit actions did not check the edit permission of the member and took the table or model from the request, allowing members to change items, notes, conversations and reports they are not permitted to edit.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.717"
+  },
+  {
+    "id": "CVE-2026-149335",
+    "description": "Joomla Extension - joomboost.com - Deserialization of untrusted data in lead notifier in JoomCRM extension 1.0.0-6.4.9 - The lead notifier passed stored data to unserialize().",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.600"
+  },
+  {
+    "id": "CVE-2026-149331",
+    "description": "Joomla Extension - joomboost.com - Unauthenticated access to import and mail tasks in JoomCRM extension 1.0.0-6.4.9 - The CSV and zip import, the import file list and the mail tasks lacked authorization checks, and zip imports unpacked files other than CSV files.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.470"
+  },
+  {
+    "id": "CVE-2026-149330",
+    "description": "Joomla Extension - vi-solutions - Unauthenticated SQL injection in reload task through input placeholders in Visforms extension 1.0.0-5.6.6, 6.0.0-6.2.3, 6.3.0-6.3.0 - The fix for CVE-2026-129402 was incomplete: escaped values of input placeholders in SQL field statements were inserted as regular expression replacement text, which could revert the escaping and allowed unauthenticated attackers to inject SQL through the public reload task.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.290"
+  },
+  {
+    "id": "CVE-2026-149329",
+    "description": "Joomla Extension - hikashop.com - Cacheable guest checkout order pages in HikaShop extension < 6.8.5 - Guest checkout order pages were sent without cache prevention headers, allowing a page cache to serve the order details of a guest to other visitors.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.170"
+  },
+  {
+    "id": "CVE-2026-149328",
+    "description": "Joomla Extension - hikashop.com - Unbounded page size in product listings in HikaShop extension < 6.8.5 - The page size of product and category listings was taken from the request without an upper limit, allowing unauthenticated attackers to exhaust the memory of a request.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:47.047"
+  },
+  {
+    "id": "CVE-2026-149327",
+    "description": "Joomla Extension - hikashop.com - Payment notification bypass through debug output in CardSave payment plugin in HikaShop extension < 6.8.5 - With the debug option enabled, the CardSave payment plugin returned the order data, the merchant password and the expected hash in the response to rejected payment notifications, allowing unauthenticated attackers to forge a valid notification and mark orders as paid.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:46.880"
+  },
+  {
+    "id": "CVE-2026-146805",
+    "description": "Joomla Extension - tzportfolio.com - Unauthenticated SQL injection in portfolio view in TZ Portfolio+ extension 2.2.5-2.7.3 - The shownIds request value was used in an SQL query of the portfolio view without integer casting.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T23:17:46.150"
+  },
+  {
+    "id": "CVE-2026-93692",
+    "description": "In the agent-based installer, the connection from the agents to the assisted-service API is over plain HTTP. The agent polls the server for the “next step” to run and then executes it. In a Man-in-the-Middle (MitM) scenario, an attacker could be able to run commands to the host system by abusing the \"next step\" workflow.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:34.267"
+  },
+  {
+    "id": "CVE-2026-154639",
+    "description": "A flaw was found in the ActiveMQ Artemis Operator’s scaledown controller. A user with namespace-scoped edit access can create or modify an ActiveMQArtemisScaledown resource with annotations targeting a StatefulSet in another namespace. The controller does not verify that the target namespace matches the resource namespace and can create drain-related RBAC objects in the target namespace. The associated drain Pod however is deleted before it starts because of an OwnerReference namespace mismatch; this path therefore does not result in the Pod accessing broker data or deleting the target PVCs. The demonstrated impact is limited to unauthorized creation of the operator’s narrowly scoped drain RBAC objects in another namespace.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:28.373"
+  },
+  {
+    "id": "CVE-2026-154632",
+    "description": "Source review identified potential credential disclosure in 3scale Operator. Tenant-controlled resource references can make the operator read credentials from another namespace and send them to a tenant-selected endpoint, including through Tenant master credential configuration. Other audit paths involve restore ServiceAccounts with Secret and Pod-exec permissions, backup references and workload images. Consequences depend on the referenced credentials and the operator's effective access.",
+    "severity": "Critical",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:28.163"
+  },
+  {
+    "id": "CVE-2026-154626",
+    "description": "A flaw was found in shim. shim_start_image() may free loaded-image protocol structures even when uninstalling those protocols fails, leaving dangling protocol pointers and a use-after-free condition in the boot path.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:27.943"
+  },
+  {
+    "id": "CVE-2026-154580",
+    "description": "Source review identified potential privilege escalation in Service Telemetry Operator's Ansible handling of ServiceTelemetry resources. Unrestricted specification fields can replace component manifest definitions that the operator applies with its own authority. A user permitted to edit the resource in the watched namespace may therefore request privileged RBAC objects or other resources beyond their own permissions.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:27.787"
+  },
+  {
+    "id": "CVE-2026-154578",
+    "description": "This issue tracks authorization boundaries and hardening opportunities related to OLMv0 RBAC aggregation in backube/volsync. Both owned CRDs are Namespaced and OLM-aggregation tenant-reachable, but every effect of a tenant-created ReplicationSource/ReplicationDestination is pinned to the CR's own namespace by deliberate, consistently applied same-namespace controls, so the CVE-2026-133354 escalation path has no ungated elevated target here. Two gated primitives remain and are recorded as low-severity findings: an unconditional copy of operator-namespace registry pull secrets into the requesting tenant's namespace (active only when deployed with --mover-image-pull-secrets, non-default, plausibly set in downstream builds), and the per-CR mover ServiceAccount in tenant namespaces granted use of a loose-but-host-denying SCC (active only in admin-annotated namespaces).\n\nAlthough there is no evidence of an additional exploitable path for the findings reviewed in this record, the engineering team must double-check the shipped implementation, supported installation modes, and tenant-controlled inputs. Preserve or strengthen the documented authorization boundaries.\n\nRelated issue and scope: CVE-2026-141515 (existing flaw 475f070d-f627-4d88-bf5a-58c96e4cf70e) already tracks a confirmed VolSync volume-populator prime-PVC forgery and cross-namespace PersistentVolume hijack. Its tenant PVC input path is separate from the audit notes reviewed here. CVE-2026-18874 (flaw 0354d1d5-ce8f-46fc-a81b-b8db09a3a6d5) concerns YAML injection in the separate volsync-addon-controller, which is excluded from this record's affect mapping. The absence of additional exploitability evidence for this record must not be read as a claim that VolSync has no known exploitable issues.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:27.640"
+  },
+  {
+    "id": "CVE-2026-154159",
+    "description": "A vulnerability was determined in D-Link DIR-615 2.5.11. This affects the function parse_special_char in the library libproject.so. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:22.857"
+  },
+  {
+    "id": "CVE-2026-154158",
+    "description": "A vulnerability was found in DirectAdmin up to 1.714. Affected by this issue is some unknown functionality of the component TLS System. Performing a manipulation results in os command injection. Remote exploitation of the attack is possible. Upgrading to version 1.715 can resolve this issue. You should upgrade the affected component.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:22.543"
+  },
+  {
+    "id": "CVE-2026-154157",
+    "description": "A vulnerability has been found in bigcapitalhq bigcapital up to 0.25.48. Affected by this vulnerability is the function getJobDetails of the file packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.ts of the component Workspaces. Such manipulation of the argument buildJobId leads to missing authorization. The attack may be launched remotely. Upgrading to version 0.25.49 addresses this issue. The name of the patch is 7ba1a09beeba8c921eda2506744cd64f8ad35357. It is advisable to upgrade the affected component.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:22.220"
+  },
+  {
+    "id": "CVE-2026-153332",
+    "description": "A security issue was discovered in @kubernetes/client-node version 2.0.2 where the legacy gcp and azure kubeconfig auth-provider authenticators bypass the opt-in, defense-in-depth ExecCredentialPluginPolicy (DenyAll or Allowlist). Kubeconfigs are normally trusted executable input, and default configurations (AllowAll) are unaffected. However, KubeConfig.setExecCredentialPluginPolicy() and KubeConfig.loadExecCredentialPluginPolicyFromKuberc() only apply the policy to exec credential plugins, while AzureAuth and GoogleCloudPlatformAuth are registered ahead of ExecAuth and execute cmd-path and cmd-args via Node's child_process.execSync (through a shell) without consulting the policy whenever an access token is missing or expired. A low-privileged user permitted to supply a crafted local kubeconfig to an application that enabled DenyAll or Allowlist may still be able to execute arbitrary local commands as the application process. Versions 2.0.1 and earlier did not include ExecCredentialPluginPolicy. This issue is fixed in 2.0.3 by removing the deprecated gcp and azure authenticators.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:20.303"
+  },
+  {
+    "id": "CVE-2026-149326",
+    "description": "Joomla Extension - joomunited.com - CSRF in category, theme, cloud and ordering tasks in Dropfiles extension 1.0.0-6.5.18 - The category save, title, add and ordering tasks, the theme selection and cloning tasks, the cloud watch toggles, the export settings, the file ordering and the search indexing tasks lacked a CSRF token check.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:13.333"
+  },
+  {
+    "id": "CVE-2026-149325",
+    "description": "Joomla Extension - joomunited.com - CSRF in cloud connection through static nonce in Dropfiles extension 1.0.0-6.5.18 - The nonce protecting the Google Drive, Dropbox and OneDrive connection links was a static value identical on every site, allowing attackers to connect the cloud storage of a site to an attacker-controlled account through a forged link opened by a Super User.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:13.203"
+  },
+  {
+    "id": "CVE-2026-146812",
+    "description": "Joomla Extension - joomunited.com - Missing authorization in file move and copy in Dropfiles extension 1.0.0-6.5.18 - The files.movefile and files.copyfile tasks did not verify that a file belongs to the source category, allowing users with permissions for two categories to move or copy files from other categories.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.930"
+  },
+  {
+    "id": "CVE-2026-146811",
+    "description": "Joomla Extension - joomunited.com - Incorrect authorization in file save in Dropfiles extension 1.0.0-6.5.18 - The permission check of the file save task was performed without the record id, allowing users with upload permission for one category to change title, description and published state of arbitrary files.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.783"
+  },
+  {
+    "id": "CVE-2026-146810",
+    "description": "Joomla Extension - joomunited.com - Missing signature verification in Dropbox webhook in Dropfiles extension 1.0.0-6.5.18 - The Dropbox webhook listener did not verify the request signature, allowing unauthenticated attackers to trigger a synchronization.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.660"
+  },
+  {
+    "id": "CVE-2026-146809",
+    "description": "Joomla Extension - joomunited.com - Reflected XSS in statistics filters, frontend viewer and Dropbox webhook in Dropfiles extension 1.0.0-6.5.18 - Request values were output without escaping in the search and date filters of the statistics view, in the id parameter of the frontend viewer and in the challenge parameter of the Dropbox webhook listener.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.533"
+  },
+  {
+    "id": "CVE-2026-146808",
+    "description": "Joomla Extension - joomunited.com - Stored XSS in download statistics in Dropfiles extension 1.0.0-6.5.18 - File and category titles were output without escaping in the chart and table of the download statistics view.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.413"
+  },
+  {
+    "id": "CVE-2026-146807",
+    "description": "Joomla Extension - joomunited.com - Unauthenticated arbitrary file read via XML import in Dropfiles extension 1.0.0-6.5.18 - The XML import tasks lacked permission checks and read the download link of imported file entries from arbitrary local paths, allowing unauthenticated attackers to import server files such as configuration.php as downloadable files.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.287"
+  },
+  {
+    "id": "CVE-2026-146806",
+    "description": "Joomla Extension - joomunited.com - Missing authorization in file version upload in Dropfiles extension 1.0.0-6.5.18 - The files.version task ignored the result of its edit permission check, allowing unauthenticated attackers to replace any file of a category they can view with a new version.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.153"
+  },
+  {
+    "id": "CVE-2026-146804",
+    "description": "Joomla Extension - tzportfolio.com - Stored XSS in HTML attributes in TZ Portfolio extension 4.0.0-4.1.2 - Article titles and further values were output in HTML attributes without escaping in the portfolio view, the TZ Portfolio module, the extra field search and add-on layouts.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:12.003"
+  },
+  {
+    "id": "CVE-2026-146803",
+    "description": "Joomla Extension - tzportfolio.com - CSRF and missing ownership check in add-on data manager in TZ Portfolio extension 4.0.0-4.1.2 - The add-on data manager lacked a CSRF token check on delete and did not verify that a record belongs to the add-on it is changed through.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:11.877"
+  },
+  {
+    "id": "CVE-2026-146802",
+    "description": "Joomla Extension - tzportfolio.com - Unrestricted file upload in gallery upload task in TZ Portfolio extension 4.0.0-4.1.2 - The gallery upload task lacked CSRF token and permission checks and did not restrict uploads to image files.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:11.723"
+  },
+  {
+    "id": "CVE-2026-146801",
+    "description": "Joomla Extension - tzportfolio.com - Unauthenticated SQL injection in portfolio and search views in TZ Portfolio extension 4.0.0-4.1.2 - The shownIds, igCatId and igTagId request values and the keys of the fields request array were used in SQL queries of the portfolio and search views without integer casting.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:22:11.570"
+  },
+  {
+    "id": "CVE-2026-126538",
+    "description": "An OS command injection vulnerability exists in the tether time synchronization handler of the Archer AX21 and AX23 due to insufficient input validation. This vulnerability allows an adjacent authenticated attacker to inject and execute arbitrary OS commands through the concatenation of unvalidated parameters into shell commands.Successful exploitation could allow an attacker to execute arbitrary commands and potentially gain full control of the affected device.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:20:15.593"
+  },
+  {
+    "id": "CVE-2026-121877",
+    "description": "A security vulnerability has been detected in airockchip RKNN-Toolkit2 up to 2.3.2. The affected element is the function RKNN.export_encrypted_rknn_model of the component rknn_crypt_tool. The manipulation leads to insufficiently random values. The attack must be carried out locally. Upgrading to version 2.5.0 is sufficient to fix this issue. Upgrading the affected component is advised.",
+    "severity": "Low",
+    "tech": "Unknown",
+    "published": "2026-12-16T22:19:09.633"
+  },
+  {
+    "id": "CVE-2026-94469",
+    "description": "ChurchCRM is an open-source church management system. Prior to version 7.4.3, ChurchCRM's dashboard renders a stored family address from the API into an unescaped HTML attribute in the Recently Added or Recently Updated Families widget. A user with record add or edit permission, or an unauthenticated user where self-registration is enabled, can cause script to run in the session of a signed-in user who views the dashboard while that family is listed. Version 7.4.3 is listed as patched.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:54.577"
+  },
+  {
+    "id": "CVE-2026-94467",
+    "description": "ChurchCRM is an open-source church management system. Prior to version 7.4.3, ChurchCRM's Family Editor inserts stored member name fields into editable HTML attributes without output encoding. A signed-in user with Add or Edit Records permission can store names that execute script when a staff member or administrator opens that family's editor, without further interaction. Version 7.4.3 is listed as patched.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:54.447"
+  },
+  {
+    "id": "CVE-2026-82034",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:46.687"
+  },
+  {
+    "id": "CVE-2026-74231",
+    "description": "Themeum WP Mega Menu plugin for WordPress versions 1.4.2 and prior contains a missing authorization vulnerability in multiple AJAX handlers, including save_item_panel_column, wpmm_add_widget_to_item, wpmm_reorder_items, wpmm_reorder_row, and wpmm_reorder_col, that perform neither a capability check nor a nonce check. Authenticated attackers with Subscriber-level access can modify the wpmm_layout post meta of arbitrary posts and create arbitrary widget options, corrupting the site's menu configuration, and because no nonce is verified the same requests can be forged against a logged-in administrator.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:46.030"
+  },
+  {
+    "id": "CVE-2026-71976",
+    "description": "SoftwareZon myShop 1.0.2 contains a stored cross-site scripting vulnerability in the admin footer configuration at /admin/manage-footer that allows authenticated administrators to inject arbitrary JavaScript through the admin_text field. The stored value is rendered without HTML escaping in the staff invoice print view at /staff/print-invoice/{id}, so the injected script executes in the browser of every staff user who opens an invoice print page, enabling session theft and actions performed as the staff user.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:45.603"
+  },
+  {
+    "id": "CVE-2026-71975",
+    "description": "SoftwareZon myShop 1.0.2 contains a business logic vulnerability in the POST /staff/sell-new endpoint that allows authenticated staff users to record sales at arbitrary prices by modifying the client-supplied on_total_price parameter. The server computes the correct item subtotal from stored product prices but persists the client-submitted total without validating it, allowing attackers with a staff account to sell inventory for any amount, cause direct financial loss, and corrupt invoices and sales records.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:45.420"
+  },
+  {
+    "id": "CVE-2026-71517",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:45.353"
+  },
+  {
+    "id": "CVE-2026-66021",
+    "description": "A flaw was found in QEMU's virtio-gpu blob resource creation. The guest-controlled blob_size is stored without validation against the total iov backing size, and an integer overflow in the scanout offset computation can bypass bounds checks. This can lead to out-of-bounds memory access during display operations.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:41.763"
+  },
+  {
+    "id": "CVE-2026-63322",
+    "description": "A flaw was found in QEMU's QXL display device. The vm_change_state handler and bottom halves registered during device realization are never unregistered or deleted on hot-unplug. After a secondary QXL device is hot-unplugged, the dangling handler dereferences freed memory on the next VM state change.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:40.960"
+  },
+  {
+    "id": "CVE-2026-63321",
+    "description": "A flaw was found in QEMU's virtio-net RSC receive path. The length check uses host_hdr_len but the subsequent Ethernet header dereference uses guest_hdr_len. When RSC is enabled with a network backend that supplies raw Ethernet frames, a short frame can pass the length check but cause an out-of-bounds read at the guest header offset.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:40.700"
+  },
+  {
+    "id": "CVE-2026-63320",
+    "description": "A flaw was found in QEMU's virtio-net receive filter. When promiscuous mode is disabled, receive_filter() reads Ethernet and VLAN header fields at fixed offsets without checking that the received packet is long enough. A short frame from the network backend can cause a heap out-of-bounds read.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:40.493"
+  },
+  {
+    "id": "CVE-2026-61403",
+    "description": "A flaw was found in QEMU's KVM Xen XenStore ring emulation. When a XenStore request header is only partially received, the get_req() function copies XENSTORE_HEADER_SIZE bytes instead of only the remaining bytes. This can cause an unsigned integer underflow in the subsequent length computation, leading to a heap buffer overflow.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:39.937"
+  },
+  {
+    "id": "CVE-2026-58582",
+    "description": "A flaw was found in QEMU's uefi-vars device. The print_policy_entry() debug function uses an unbounded while loop to print a variable policy name, but policy names are explicitly allowed to be non-NUL-terminated. A registered policy with a non-NUL-terminated name causes a heap out-of-bounds read during subsequent variable operations.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:39.443"
+  },
+  {
+    "id": "CVE-2026-58581",
+    "description": "A flaw was found in QEMU's uefi-vars device. The VarCheckPolicy REGISTER handler reads the variable_policy_entry size field before verifying that the request buffer is large enough to contain the fixed header, resulting in a heap out-of-bounds read.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:39.040"
+  },
+  {
+    "id": "CVE-2026-42060",
+    "description": "A privilege escalation vulnerability exists in the S10EcoUsbHotplugd functionality of Econolite Cobalt 03.02.20. A specially crafted file can lead to privilege escalation. An attacker can insert a USB storage device to trigger this vulnerability. This vulnerability details the case in which an Econolite Cobalt will execute an untrusted `check.sh` file, provided via USB, with root privileges.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:36.760"
+  },
+  {
+    "id": "CVE-2026-42059",
+    "description": "A privilege escalation vulnerability exists in the S10EcoUsbHotplugd functionality of Econolite Cobalt 03.02.20. A specially crafted file can lead to privilege escalation. An attacker can insert a USB storage device to trigger this vulnerability. This vulnerability details the case in which an Econolite Cobalt will execute an untrusted `eco_autorun` file, provided via USB, with root privileges.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:36.467"
+  },
+  {
+    "id": "CVE-2026-42054",
+    "description": "An authorization bypass vulnerability exists in the asc3app SNMP functionality of Econolite Cobalt 03.02.20. A specially crafted SNMP request can lead to an authorization bypass. An attacker can send an SNMP request to trigger this vulnerability. This vulnerability details a shared global session identifier that is not pinned to a particular interface. If a user is actively authenticated to the device, then all subsequent queries from any interface are treated as authenticated and authorized according to the authenticated user, allowing for session hijacking.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:36.177"
+  },
+  {
+    "id": "CVE-2026-42053",
+    "description": "An authorization bypass vulnerability exists in the asc3app SNMP functionality of Econolite Cobalt 03.02.20. A specially crafted SNMP request can lead to an authorization bypass. An attacker can send an SNMP request to trigger this vulnerability. This vulnerability details the lack of similar authorization enforcement between the various interfaces of the device. A user interacting with the device physically (or through the virtual screen) must prove their knowledge of a username and password in order to navigate through menus, and must also have the permissions necessary to access those menus. The same validation does not occur inside the SNMP handlers affiliated with the same configuration options, enabling a remote malicious attacker to read or alter sensitive OIDs without proving knowledge of a password or having the requisite permissions.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:35.923"
+  },
+  {
+    "id": "CVE-2026-41638",
+    "description": "A privilege escalation vulnerability exists in the S03apps functionality of Econolite Cobalt 03.02.20. A specially crafted file can lead to privilege escalation. An attacker can upload a malicious file to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:33.987"
+  },
+  {
+    "id": "CVE-2026-40696",
+    "description": "A buffer overflow vulnerability exists in the asc3app chk_pfxTyp functionality of Econolite Cobalt 03.02.20. A specially crafted SNMP request can lead to a buffer overflow. An attacker can send an SNMP request to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:33.217"
+  },
+  {
+    "id": "CVE-2026-40428",
+    "description": "A stack-based buffer overflow vulnerability exists in the asc3app oer_decode functionality of Econolite Cobalt 03.02.20. A specially crafted SNMP OID value can lead to stack-based memory corruption. An attacker can send an SNMP request to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:32.987"
+  },
+  {
+    "id": "CVE-2026-35557",
+    "description": "A denial of service vulnerability exists in the asc3app SNMP Websocket functionality of Econolite Cobalt 03.02.20. A specially crafted websocket message can lead to a denial of service. An attacker can send a series of HTTP requests to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:32.570"
+  },
+  {
+    "id": "CVE-2026-35498",
+    "description": "A privilege escalation vulnerability exists in the asc3app Linux::USBMgmtMenu functionality of Econolite Cobalt 03.02.20. A specially crafted USB storage device can lead to arbitrary command execution. An attacker can insert a USB storage device and navigate to a hidden debug screen to trigger this vulnerability.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:32.217"
+  },
+  {
+    "id": "CVE-2026-33564",
+    "description": "A privilege escalation vulnerability exists in the S99local functionality of Econolite Cobalt 03.02.20. A specially crafted file can lead to privilege escalation. An attacker can insert a USB storage device to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:31.960"
+  },
+  {
+    "id": "CVE-2026-33562",
+    "description": "An authorization bypass vulnerability exists in the asc3app IsLocalhostCheck functionality of Econolite Cobalt 03.02.20. A specially crafted SNMP request can lead to increased privileges. An attacker can spoof an IP address to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:31.710"
+  },
+  {
+    "id": "CVE-2026-32793",
+    "description": "A privilege escalation vulnerability exists in the S02prescript functionality of Econolite Cobalt 03.02.20. A specially crafted .zip file can lead to privilege escalation. An attacker can upload a malicious file to trigger this vulnerability.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:31.433"
+  },
+  {
+    "id": "CVE-2026-29020",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:31.340"
+  },
+  {
+    "id": "CVE-2026-28706",
+    "description": "An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.",
+    "severity": "Critical",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:31.093"
+  },
+  {
+    "id": "CVE-2026-25867",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:31.020"
+  },
+  {
+    "id": "CVE-2026-25864",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:30.953"
+  },
+  {
+    "id": "CVE-2026-25553",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:30.837"
+  },
+  {
+    "id": "CVE-2026-19567",
+    "description": "A flaw was found in udisks2. This vulnerability, a Time-of-check to Time-of-use (TOCTOU) flaw, occurs when the authorization to delete a loop device is determined for a user's device, but the system does not revalidate ownership before executing the deletion. A local attacker could exploit this by manipulating device paths, potentially leading to the unintended teardown of a loop device owned by another user. This could result in a denial of service or data integrity issues for the affected user.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:30.590"
+  },
+  {
+    "id": "CVE-2026-18494",
+    "description": "A flaw was found in QEMU's sPAPR watchdog implementation. The H_WATCHDOG hypercall accepts watchdogNumber 0, which causes an array index underflow when computing &spapr->wds[watchdogNumber - 1], resulting in out-of-bounds memory access.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:30.360"
+  },
+  {
+    "id": "CVE-2026-16271",
+    "description": "A flaw was found in QEMU's QXL display device. The CREATE_PRIMARY surface creation path does not validate that the guest-controlled stride is at least width * bytes_per_pixel. A stride smaller than expected causes the display refresh to read past the allocated QXL RAM region.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.970"
+  },
+  {
+    "id": "CVE-2026-154490",
+    "description": "In containerd 2.2 before 2.2.10, 2.3 before 2.3.7 and 2.4 before 2.4.2, a registry can crash the containerd daemon during an image pull when parallel layer fetch is enabled. A crafted Content-Length header in the registry's response causes an unhandled memory allocation panic. Only configurations that enable parallel layer fetch by setting concurrent_layer_fetch_buffer are affected; it is disabled by default. The crash interrupts in-flight container operations and blocks new pod startup until containerd is restarted. Running containers are not affected.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.850"
+  },
+  {
+    "id": "CVE-2026-154489",
+    "description": "In containerd 2.0 before 2.0.14, 2.2 before 2.2.10, 2.3 before 2.3.7 and 2.4 before 2.4.2, an image pull writes layer data into the content store without limiting the incoming bytes to the layer's declared size before it is validated. A crafted image or a malicious registry can make containerd keep writing data to the host filesystem until the disk is full. In Kubernetes this can cause node disk pressure, make the kubelet and containerd unresponsive, and block new pod startup.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.737"
+  },
+  {
+    "id": "CVE-2026-154488",
+    "description": "In containerd 2.2 before 2.2.10 and 2.3 before 2.3.7 on Linux, the CRI plugin leaks read-only mounts and pinned snapshots when restoring a container from a checkpoint image fails. Repeatedly creating containers from a checkpoint image with malformed metadata, or with a base image that cannot be pulled, can exhaust the host mount table and disk space. In Kubernetes this can prevent containerd and the kubelet from pulling images or starting new pods on the node. containerd 2.4 does not support restore through the CRI plugin and is not affected.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.610"
+  },
+  {
+    "id": "CVE-2026-154484",
+    "description": "SigNoz from 0.52.0 before 0.154.1 contains a ClickHouse sql injection vulnerability that allows authenticated Viewer users to inject SQL through variables sent to legacy /api/v1/messaging-queues/kafka endpoints. Attackers can place single quotes in topic, partition, consumer_group, or service_name values to bypass filters, read reachable ClickHouse tables, and degrade ClickHouse performance.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.390"
+  },
+  {
+    "id": "CVE-2026-154462",
+    "description": "libgit2 before version 1.9.8 contains a heap out-of-bounds write vulnerability in the commit-graph parser where git_commit_graph_file_parse copies git_oid_size(oid_type) bytes into a fixed 20-byte checksum buffer sized for SHA-1, allowing 12 attacker-controlled bytes to be written past the heap allocation when parsing a SHA-256 repository's commit-graph file. An attacker can craft a malicious repository with a SHA-256 object format declaration and a crafted commit-graph trailer, which triggers the overflow when a victim performs ordinary history-traversal operations like a log view or revision walk, resulting in heap memory corruption with attacker-controlled content.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.203"
+  },
+  {
+    "id": "CVE-2026-154435",
+    "description": "concord-mcp 0.3.0 before 0.7.1 contains an information exposure vulnerability that leaks the agentSessionId by archiving .concord/id.json to a non-gitignored .concord.archived-<date> directory via archiveIdentity. Attackers who can read a repository where the archived directory was committed can reuse the session identifier to read and post in the Concord room as that agent.",
+    "severity": "Low",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:29.027"
+  },
+  {
+    "id": "CVE-2026-154434",
+    "description": "Mageplaza SMTP before 4.7.31 contains a path traversal vulnerability that allows unauthenticated attackers to reach arbitrary Avada Email Marketing API routes by injecting ../ sequences into the path parameter. Attackers can abuse the unauthenticated storefront proxy controller to send requests signed with the store's Avada credentials, reading or changing the store's email marketing data.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:28.850"
+  },
+  {
+    "id": "CVE-2026-154433",
+    "description": "YT Zero before 2026.12.9 contains an authentication bypass vulnerability in oidcCallback that allows identity provider users to sign into other profiles by matching only a configurable claim value. Attackers can set an unverified email or preferred_username on their own identity provider account to log in as the mapped profile, including the owner profile with full owner rights.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:28.667"
+  },
+  {
+    "id": "CVE-2026-154432",
+    "description": "Ubi before 0.14.0 contains a path traversal vulnerability in Ubi::download_asset that allows malicious forge projects to write files outside the temporary directory by supplying unvalidated asset names. Project maintainers or self-hosted forge operators can set GitLab release link names to absolute paths or ../ sequences to overwrite user files such as ~/.bashrc.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:28.470"
+  },
+  {
+    "id": "CVE-2026-154431",
+    "description": "Hono before 4.13.26, and @hono/aws-lambda and @hono/lambda-edge before 1.0.3, contain a path confusion vulnerability that allows remote unauthenticated attackers to alter request routing by injecting characters into the Host header. Attackers can send a Host value like x/admin# through an Application Load Balancer so requests are routed to /admin, bypassing path-based access restrictions.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:28.280"
+  },
+  {
+    "id": "CVE-2026-154430",
+    "description": "Refit before 18.2.1 and Refit.Reflection 14.0.0-beta.1 before 18.2.1 contain a path traversal vulnerability because route parameter values escaped with Uri.EscapeDataString keep '.' and '..' dot segments. Attackers controlling route or catch-all {**path} parameter values can retarget requests to other paths on the same host, reaching unintended API endpoints with the client's credentials and headers.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:28.100"
+  },
+  {
+    "id": "CVE-2026-154429",
+    "description": "libgit2 before 1.8.8 and 1.9.x before 1.9.8 contains a path traversal vulnerability in merge_diff_detect_df_conflict that misses directory/file conflicts by comparing only adjacent entries. Attackers who get a victim application to merge a crafted branch can have checkout write conflict files through a retained symlink, creating or overwriting files outside the working tree.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:27.927"
+  },
+  {
+    "id": "CVE-2026-154428",
+    "description": "libgit2 before 1.8.8 and 1.9.0 before 1.9.8 contains a path traversal vulnerability that allows attackers to write files outside the working tree because checkout does not invalidate its mkdir path cache. Attackers can craft a repository that replaces directory a with a symlink A on case-insensitive file systems, causing later checkout or merge writes to overwrite files such as .git/config.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:27.730"
+  },
+  {
+    "id": "CVE-2026-154401",
+    "description": "AgileAADE3 3.0.2.2 stores the AADE myDATA Ocp-Apim-Subscription-Key in cleartext in C:\\\\Windows\\\\AgileAADE3.ini, a compiled-in path whose inherited default permissions grant read access to BUILTIN\\\\Users, allowing any local unprivileged user to recover a bearer-equivalent credential that authorises invoice submission and cancellation for every taxpayer configured on the host. The product sets no access-control list on the file and applies no encryption to the stored credential.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:27.553"
+  },
+  {
+    "id": "CVE-2026-154400",
+    "description": "AgileAADE3 3.0.2.2 writes the configured AADE myDATA Ocp-Apim-Subscription-Key to its service log in cleartext on every polling tick when DetailedLog is enabled, allowing a local user able to read the log - or any party holding a copy of it, such as a backup or a support bundle - to recover a bearer-equivalent credential that authorises invoice submission and cancellation for the affected taxpayer. The logging routine implements no rotation, size cap or retention policy, so the file accumulates the credential without bound for the lifetime of the deployment.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:27.360"
+  },
+  {
+    "id": "CVE-2026-154399",
+    "description": "AgileAADE3 3.0.2.2 does not inspect the HTTP status of an invoice submission to the AADE myDATA platform and moves the source document to its archive directory unconditionally, allowing any condition that prevents acceptance - including an error status, a transport failure, or an unreachable endpoint induced by an unauthenticated network attacker - to be recorded as a completed filing. The response body is stored as the invoice's response document regardless of status, and the product contains no retry logic, so a document that leaves the pickup directory is never resubmitted.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:27.177"
+  },
+  {
+    "id": "CVE-2026-154395",
+    "description": "An issue was discovered in fastify before 5.12.10. When HTTP/2 is enabled (http2: true), a remote unauthenticated client can reset an HTTP/2 stream (RST_STREAM) while a route is still preparing a stream payload. Fastify writes the stream payload to an HTTP/2 response that is already closed; because Node.js never reports a closed HTTP/2 response as finished, Fastify never releases the stream payload, so its resources (an open file descriptor from an fs.ReadStream and buffered data in memory) leak until the process exits. Repeatedly resetting streams on a single connection can exhaust file descriptors (EMFILE) or memory, causing a denial of service. Routes that await asynchronous work in a handler or an async hook (such as preHandler) before sending a stream, a web ReadableStream, or another stream payload are affected, including file routes served with @fastify/static. HTTP/1.x responses are not affected.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:26.963"
+  },
+  {
+    "id": "CVE-2026-154329",
+    "description": "A privilege escalation flaw was found in the Red Hat OpenShift Logging Operator (Cluster Logging Operator). When a ClusterLogForwarder custom resource that declares only receiver-type inputs is created in a tenant namespace, the operator reconciles it using its own cluster-wide privileges without verifying that the creator is authorized: it binds the cluster-wide metadata-reader ClusterRole (get, list, and watch on all pods, namespaces, and nodes across the cluster) to a ServiceAccount named in the custom resource, grants that ServiceAccount use of the logging-scc Security Context Constraints (hostPath volumes, arbitrary UIDs), and deploys a collector DaemonSet on every node. On clusters where OLMv0 role aggregation is enabled, a user with namespace-scoped edit or admin permissions can create such a resource without any explicit grant. This can result in cluster-wide information disclosure, including pod specifications with inline environment variable values, and node-level code execution, potentially up to cluster-administrator access.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:25.847"
+  },
+  {
+    "id": "CVE-2026-154197",
+    "description": "A flaw was found in cryptsetup. An attacker who provides a crafted Linux Unified Key Setup (LUKS) disk image or modifies a disk header can exploit this vulnerability when a user or administrator opens the volume. By inserting unvalidated spaces into the cipher parameter string, the attacker can manipulate disk mapping settings during initialization. This allows the attacker to read or overwrite arbitrary data on other storage devices on the system.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:25.157"
+  },
+  {
+    "id": "CVE-2026-154195",
+    "description": "A flaw was found in cryptsetup. A local attacker could exploit this vulnerability by persuading a user or administrator to open a specially crafted Linux Unified Key Setup (LUKS2) storage volume on a system with OPAL self-encrypting drive support. Processing the oversized key triggers a heap buffer overflow during volume activation, which could allow an attacker to execute arbitrary code or cause a denial of service (DoS) with root privileges.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:24.847"
+  },
+  {
+    "id": "CVE-2026-154156",
+    "description": "A flaw has been found in PyTorch TorchServe up to 0.12.0. Affected is the function handle of the file ts/torch_handler/densenet_handler.py of the component DenseNet Handler. This manipulation causes deserialization. The attack may be initiated remotely. The exploit has been published and may be used. This vulnerability only affects products that are no longer supported by the maintainer.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:23.537"
+  },
+  {
+    "id": "CVE-2026-154152",
+    "description": "A vulnerability was detected in SourceCodester Document Tracking System 1.0. This impacts an unknown function of the file sample_data.php. The manipulation results in active debug code. The attack can be launched remotely. The exploit is now public and may be used.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:23.283"
+  },
+  {
+    "id": "CVE-2026-154151",
+    "description": "A security vulnerability has been detected in SourceCodester Expense Tracker 1.0. This affects an unknown function of the file seed.php. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:23.010"
+  },
+  {
+    "id": "CVE-2026-154150",
+    "description": "A weakness has been identified in itsourcecode Electronic Judging System 1.0. The impacted element is an unknown function of the file db/cultural.sql. Executing a manipulation can lead to file and directory information exposure. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:22.760"
+  },
+  {
+    "id": "CVE-2026-154149",
+    "description": "A security flaw has been discovered in itsourcecode Electronic Judging System 1.0. The affected element is an unknown function of the file session.php of the component Admin Back-Office Session Gate. Performing a manipulation results in missing authorization. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:22.493"
+  },
+  {
+    "id": "CVE-2026-154148",
+    "description": "A vulnerability was identified in filebrowser File Browser up to 2.63.23. Impacted is the function detectSubtitles of the file files/file.go of the component Subtitle Detection. Such manipulation leads to incorrect authorization. The attack may be performed from remote. The exploit is publicly available and might be used. This vulnerability only affects products that are no longer supported by the maintainer.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:22.233"
+  },
+  {
+    "id": "CVE-2026-154146",
+    "description": "A vulnerability was determined in HestiaCP up to 1.10.5. This issue affects the function add_web_config of the file func/domain.sh. This manipulation of the argument v-custom-doc-folder causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 1.10.6 is capable of addressing this issue. Patch name: 0f589cc2496bd3bdd85d2d473993e6a636cea6bb. It is advisable to upgrade the affected component.",
+    "severity": "Critical",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:21.983"
+  },
+  {
+    "id": "CVE-2026-154143",
+    "description": "A vulnerability has been found in HestiaCP up to 1.10.5. This affects the function is_format_valid of the file func/main.sh of the component Web Domain Proxy. The manipulation of the argument v_proxy_ext leads to os command injection. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used. Upgrading to version 1.10.6 is able to mitigate this issue. The identifier of the patch is 387c21244709ee043928959a69117015ff16cf3a. It is recommended to upgrade the affected component.",
+    "severity": "Critical",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:21.730"
+  },
+  {
+    "id": "CVE-2026-154141",
+    "description": "A weakness has been identified in Tenda AC18 15.03.05.19(6318). This impacts the function formGetSysToolDDNS of the component httpd. This manipulation causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:21.473"
+  },
+  {
+    "id": "CVE-2026-153354",
+    "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files includes/EDParsesParams.php. This issue affects MediaWiki - ExternalData Extension: before commit 85bb4a561936.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:20.380"
+  },
+  {
+    "id": "CVE-2026-152995",
+    "description": "Docker Desktop Enhanced Container Isolation (ECI) left sensitive VM device nodes world-readable and writable. An attacker in an ECI container given a VM block device, through privileged mode or an explicit device mapping, could read or modify shared VM storage, exposing other containers' data or corrupting the disk. Docker Desktop 4.38.0 through versions before 4.103.0 are affected on LinuxKit-based backends. WSL2 is unaffected.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:18.680"
+  },
+  {
+    "id": "CVE-2026-152905",
+    "description": "An omission in the list of command options that always require approval in Kiro CLI before 2.18.1 might allow an actor who controls input to the agent to run arbitrary commands as the local user without an approval prompt if the tar command has been trusted.\n\n\n\nTo remediate this issue, users should upgrade to version 2.18.1 or later.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:16.513"
+  },
+  {
+    "id": "CVE-2026-151802",
+    "description": "Incorrect authorization exists in the Field-Level Security enforcement logic in the OpenSearch Security plugin versions 3.0.0 through 3.9.0. This might allow a remote user with read access to multiple indices to bypass Field-Level Security restrictions and access protected data fields via a crafted multi-index search request. This affects clusters where a Document-Level Security rule on another index uses a terms_lookup that references the protected index.\n\n\n\nTo remediate this issue, users should upgrade to OpenSearch 3.10.0. For Amazon OpenSearch Service, the fix is available in all affected versions through a service software update. Users should update their domains to the latest service software version.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:07.370"
+  },
+  {
+    "id": "CVE-2026-151754",
+    "description": "Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.033 allows unauthenticated remote attackers to execute operating-system commands with the privileges of the web service via causing crafted mail metadata to appear in a log processed by this endpoint. Exploitation requires the crafted log entry to be accepted and processed.",
+    "severity": "Critical",
+    "tech": "Email security gateway 300 firmware",
+    "published": "2026-12-16T21:22:07.210"
+  },
+  {
+    "id": "CVE-2026-151341",
+    "description": "Dependency on Vulnerable Third-Party Component vulnerability in Wikimedia Foundation MediaWiki - SyntaxHighlight_GeSHi Extension. This vulnerability is associated with program files includes/SyntaxHighlight.php. This issue affects MediaWiki - SyntaxHighlight_GeSHi Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.890"
+  },
+  {
+    "id": "CVE-2026-151340",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/SectionTranslationBeforePublishHandler.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.767"
+  },
+  {
+    "id": "CVE-2026-151339",
+    "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki - PluggableAuth Extension.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.657"
+  },
+  {
+    "id": "CVE-2026-151338",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - WikimediaCustomizations Extension. This vulnerability is associated with program files modules/DonorIdentification/ext.wikimediaCustomizations.donorAccountCreation.dialog/AccountCreationDialog.vue. This issue affects MediaWiki - WikimediaCustomizations Extension: 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.543"
+  },
+  {
+    "id": "CVE-2026-151337",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - GlobalBlocking Extension. This vulnerability is associated with program files includes/Special/SpecialMassGlobalBlock.php. This issue affects MediaWiki - GlobalBlocking Extension: 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.423"
+  },
+  {
+    "id": "CVE-2026-151336",
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - ApprovedRevs Extension. This vulnerability is associated with program files includes/ARApproveAction.php, includes/ARApproveFileAction.php, includes/ARUnapproveAction.php, includes/ARUnapproveFileAction.php, includes/ApprovedRevsHooks.php. This issue affects MediaWiki - ApprovedRevs Extension: 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.310"
+  },
+  {
+    "id": "CVE-2026-151335",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files includes/parsers/EDParserArchive.php. This issue affects MediaWiki - ExternalData Extension: before commit 6af93811741b.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.183"
+  },
+  {
+    "id": "CVE-2026-151334",
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - SocialProfile Extension. This vulnerability is associated with program files UserBoard/i18n/en.json, UserBoard/i18n/qqq.json, UserBoard/includes/UserBoard.php, UserBoard/includes/api/ApiSendUserBoardMessage.php, UserBoard/includes/specials/SpecialUserBoard.php. This issue affects MediaWiki - SocialProfile Extension: 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:04.070"
+  },
+  {
+    "id": "CVE-2026-151333",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/Api/QueryAbuseLog.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.950"
+  },
+  {
+    "id": "CVE-2026-151332",
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - Comments Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/api/CommentDeleteAPI.php. This issue affects MediaWiki - Comments Extension: 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.837"
+  },
+  {
+    "id": "CVE-2026-151331",
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFValuesUtils.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.727"
+  },
+  {
+    "id": "CVE-2026-151330",
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFCreatePageJob.php, includes/PFFormLinker.php, includes/PFHooks.php, includes/PFUtils.php, includes/parserfunctions/PFFormLink.php, includes/parserfunctions/PFFormRedLink.php, includes/parserfunctions/PFPageNameFormula.php, specials/PFCreateClass.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.600"
+  },
+  {
+    "id": "CVE-2026-151329",
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/PFAutoeditAPI.php, includes/PFHooks.php, libs/PF_AutoEditRating.js, libs/PF_autoedit.js, libs/PF_preview.js, libs/PF_spreadsheet.js, libs/PF_submit.js.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.483"
+  },
+  {
+    "id": "CVE-2026-151328",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFAutoeditAPI.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.360"
+  },
+  {
+    "id": "CVE-2026-151327",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFAutoeditAPI.php, includes/PFUtils.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.230"
+  },
+  {
+    "id": "CVE-2026-151326",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFAutoeditAPI.php, libs/PF_AutocompleteWidget.js, libs/PF_ComboBoxInput.js, libs/PF_SpreadsheetAutocompleteWidget.js, libs/PF_SpreadsheetComboBoxInput.js, libs/PF_spreadsheet.js, libs/PageForms.js.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:03.110"
+  },
+  {
+    "id": "CVE-2026-151325",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFFormPrinter.php, includes/forminputs/PFCheckboxesInput.php, includes/forminputs/PFDateInput.php, includes/forminputs/PFDateTimeInput.php, includes/forminputs/PFOpenLayersInput.php, includes/forminputs/PFRadioButtonInput.php, includes/forminputs/PFTreeInput.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.990"
+  },
+  {
+    "id": "CVE-2026-151324",
+    "description": "Improper Restriction of Operations within the Bounds of a Memory Buffer vulnerability in Wikimedia Foundation MediaWiki - Scribunto Extension.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.880"
+  },
+  {
+    "id": "CVE-2026-151323",
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/AbuseFilterPermissionManager.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.763"
+  },
+  {
+    "id": "CVE-2026-151322",
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/specials/SpecialCargoRecreateData.php, includes/specials/SpecialDeleteCargoTable.php, includes/specials/SpecialSwitchCargoTable.php. This issue affects MediaWiki - Cargo Extension: before commit b9a9fddc177e.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.633"
+  },
+  {
+    "id": "CVE-2026-151321",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files drilldown/CargoDrilldownPage.php, includes/specials/CargoExport.php. This issue affects MediaWiki - Cargo Extension: before commit 94d1d3896bad.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.490"
+  },
+  {
+    "id": "CVE-2026-151320",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - LinkCards Extension. This vulnerability is associated with program files includes/Hooks.php. This issue affects MediaWiki - LinkCards Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.363"
+  },
+  {
+    "id": "CVE-2026-151319",
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - PageExchange Extension. This vulnerability is associated with program files includes/api/PXInstallPackageAPI.php, includes/api/PXUninstallPackageAPI.php, includes/api/PXUpdatePackageAPI.php. This issue affects MediaWiki - PageExchange Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.247"
+  },
+  {
+    "id": "CVE-2026-151318",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - HTMLTags Extension. This vulnerability is associated with program files includes/HTMLTags.php. This issue affects MediaWiki - HTMLTags Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.130"
+  },
+  {
+    "id": "CVE-2026-151317",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files libs/PF_spreadsheet.js.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:02.010"
+  },
+  {
+    "id": "CVE-2026-151316",
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - timeline Extension. This issue affects MediaWiki - timeline Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.887"
+  },
+  {
+    "id": "CVE-2026-151315",
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files specials/PFCreateCategory.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.770"
+  },
+  {
+    "id": "CVE-2026-151314",
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/parsers/EDParserArchive.php. This issue affects MediaWiki - ExternalData Extension: before commit f3cd4d513d0f.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.653"
+  },
+  {
+    "id": "CVE-2026-151313",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files includes/EDParserFunctions.php, includes/connectors/EDConnectorHttp.php. This issue affects MediaWiki - ExternalData Extension: before commit c7e782a3ba1e.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.533"
+  },
+  {
+    "id": "CVE-2026-151312",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/parserfunctions/CargoDeclare.php. This issue affects MediaWiki - Cargo Extension: before commit f01f690a613c.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.420"
+  },
+  {
+    "id": "CVE-2026-151311",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/specials/CargoExport.php. This issue affects MediaWiki - Cargo Extension: before commit 3ebd5fac78f2.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.297"
+  },
+  {
+    "id": "CVE-2026-151310",
+    "description": "Server-Side Request Forgery (SSRF) vulnerability in Wikimedia Foundation MediaWiki - VersionCompare Extension.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.177"
+  },
+  {
+    "id": "CVE-2026-151309",
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/api/CargoAutocompleteAPI.php. This issue affects MediaWiki - Cargo Extension: before commit 6d08530662f4.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:01.060"
+  },
+  {
+    "id": "CVE-2026-151307",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files libs/PF_ComboBoxInput.js.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.930"
+  },
+  {
+    "id": "CVE-2026-151305",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/parserfunctions/PFTemplateDisplay.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.817"
+  },
+  {
+    "id": "CVE-2026-151304",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files includes/connectors/EDConnectorHttp.php, includes/presets/cgi/Dockerfile, includes/presets/docker-compose.yml. This issue affects MediaWiki - ExternalData Extension: before commit b6a33a78bb9f.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.697"
+  },
+  {
+    "id": "CVE-2026-151301",
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - PageForms Extension. This vulnerability is associated with program files includes/PFAutocompleteAPI.php.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.560"
+  },
+  {
+    "id": "CVE-2026-151300",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/specials/CargoExport.php. This issue affects MediaWiki - Cargo Extension: before commit f713da39b061.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.420"
+  },
+  {
+    "id": "CVE-2026-151299",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/specials/CargoExport.php. This issue affects MediaWiki - Cargo Extension: before commit e263d33bc382.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.307"
+  },
+  {
+    "id": "CVE-2026-151298",
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files extension.json, includes/connectors/EDConnectorDirectory.php. This issue affects MediaWiki - ExternalData Extension: before commit c2df1cec7b2f.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.180"
+  },
+  {
+    "id": "CVE-2026-151297",
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - Cargo Extension. This vulnerability is associated with program files includes/CargoSQLQuery.php. This issue affects MediaWiki - Cargo Extension: before commit 2b13fca1c40b.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:22:00.063"
+  },
+  {
+    "id": "CVE-2026-151296",
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.953"
+  },
+  {
+    "id": "CVE-2026-151295",
+    "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Wikimedia Foundation MediaWiki - Translate Extension. This vulnerability is associated with program files src/MessageGroupProcessing/CachedMessageGroupFactoryLoader.php, src/MessageGroupProcessing/MessageGroups.php. This issue affects MediaWiki - Translate Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.827"
+  },
+  {
+    "id": "CVE-2026-151294",
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files RELEASE-NOTES-1.48, docs/config-schema.yaml, includes/MainConfigSchema.php, includes/Permissions/PermissionManager.php, includes/User/UserGroupManager.php, includes/config-schema.php, includes/user/UserGroupManager.php, languages/i18n/en.json, languages/i18n/qqq.json, languages/i18n/userrights/en.json, languages/i18n/userrights/qqq.json. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.713"
+  },
+  {
+    "id": "CVE-2026-151293",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - OAuth Extension. This vulnerability is associated with program files src/Backend/MWOAuthException.php, src/Backend/MWOAuthServer.php, src/Frontend/SpecialPages/SpecialMWOAuth.php, src/Frontend/SpecialPages/SpecialOAuth.php, src/SessionProvider.php. This issue affects MediaWiki - OAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.590"
+  },
+  {
+    "id": "CVE-2026-151292",
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiFormatBase.php, includes/api/ApiFormatBase.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.473"
+  },
+  {
+    "id": "CVE-2026-151291",
+    "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki, MediaWiki - CampaignEvents Extension, MediaWiki - CentralAuth Extension, MediaWiki - CheckUser Extension, MediaWiki - EventBus Extension, MediaWiki - GlobalUserPage Extension, MediaWiki - OAuth Extension, MediaWiki - ReadingLists Extension, MediaWiki - SiteMatrix Extension. This vulnerability is associated with program files includes/Config/SiteConfiguration.php, includes/SpecialSiteMatrix.php, includes/config/SiteConfiguration.php. This issue affects MediaWiki, MediaWiki - CampaignEvents Extension, MediaWiki - CentralAuth Extension, MediaWiki - CheckUser Extension, MediaWiki - EventBus Extension, MediaWiki - GlobalUserPage Extension, MediaWiki - OAuth Extension, MediaWiki - ReadingLists Extension, MediaWiki - SiteMatrix Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.307"
+  },
+  {
+    "id": "CVE-2026-151290",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/AbuseFilterLogDetailsLookup.php, includes/AbuseFilterPermissionManager.php, includes/ServiceWiring.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.183"
+  },
+  {
+    "id": "CVE-2026-151289",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/Api/QueryAbuseLog.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:59.063"
+  },
+  {
+    "id": "CVE-2026-151288",
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Actions/ActionEntryPoint.php, includes/actions/ActionEntryPoint.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.950"
+  },
+  {
+    "id": "CVE-2026-151287",
+    "description": "Insufficient Logging vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/CheckUser/CheckUserPagerNavigationBuilder.php, src/CheckUser/Pagers/AbstractCheckUserPager.php, src/CheckUser/SpecialCheckUser.php, src/Investigate/Pagers/ComparePager.php, src/Investigate/Pagers/PreliminaryCheckPager.php, src/Investigate/Pagers/TimelinePager.php, src/Investigate/SpecialInvestigate.php, src/Services/TokenManager.php, src/Services/TokenQueryManager.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.827"
+  },
+  {
+    "id": "CVE-2026-151286",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files extension.json, includes/AbuseFilterPermissionManager.php, includes/AbuseFilterServices.php, includes/AbuseLogConditionFactory.php, includes/AbuseLogLookup.php, includes/Api/QueryAbuseFilters.php, includes/Api/QueryAbuseLog.php, includes/Pager/AbuseFilterPager.php, includes/Pager/AbuseLogPager.php, includes/ServiceWiring.php, includes/Special/SpecialAbuseLog.php, includes/View/AbuseFilterViewExamine.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.707"
+  },
+  {
+    "id": "CVE-2026-151285",
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - Nuke Extension. This vulnerability is associated with program files includes/Form/SpecialNukeCodexUIRenderer.php, includes/Form/SpecialNukeHTMLFormUIRenderer.php, includes/NukeAssociatedQueryBuilder.php, includes/NukeQueryBuilder.php, includes/SpecialNuke.php. This issue affects MediaWiki - Nuke Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.577"
+  },
+  {
+    "id": "CVE-2026-151284",
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/Rest/Handler/UserInfoSharedBlockedAccountsHandler.php, src/HookHandler/PageDisplay.php, src/Services/CheckUserUserInfoCardService.php. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.450"
+  },
+  {
+    "id": "CVE-2026-151283",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/GlobalContributions/SpecialGlobalContributions.php. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.330"
+  },
+  {
+    "id": "CVE-2026-151282",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Kartographer Extension. This vulnerability is associated with program files includes/CoordFormatter.php. This issue affects MediaWiki - Kartographer Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:58.030"
+  },
+  {
+    "id": "CVE-2026-151281",
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - WikimediaCustomizations Extension. This vulnerability is associated with program files src/BadEmailDomain/BadEmailDomainChecker.php. This issue affects MediaWiki - WikimediaCustomizations Extension: 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.910"
+  },
+  {
+    "id": "CVE-2026-151280",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Diff/DifferenceEngine.php, includes/diff/DifferenceEngine.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.783"
+  },
+  {
+    "id": "CVE-2026-151279",
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Upload/UploadVerification.php, includes/upload/UploadBase.php, includes/upload/UploadVerification.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.663"
+  },
+  {
+    "id": "CVE-2026-151278",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Actions/RawAction.php, includes/Specials/Redirects/SpecialMypage.php, includes/Specials/Redirects/SpecialMytalk.php, includes/Specials/SpecialMyLanguage.php, includes/actions/RawAction.php, includes/specials/SpecialMyLanguage.php, includes/specials/redirects/SpecialMypage.php, includes/specials/redirects/SpecialMytalk.php, languages/i18n/en.json, languages/i18n/qqq.json. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.530"
+  },
+  {
+    "id": "CVE-2026-151277",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Specials/SpecialBlock.php, includes/specials/SpecialBlock.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.400"
+  },
+  {
+    "id": "CVE-2026-151276",
+    "description": "Server-Side Request Forgery (SSRF) vulnerability in Wikimedia Foundation MediaWiki - WikibaseMediaInfo Extension. This vulnerability is associated with program files src/Search/MediaSearchProfiles.php. This issue affects MediaWiki - WikibaseMediaInfo Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.267"
+  },
+  {
+    "id": "CVE-2026-151275",
+    "description": "Improper Authorization vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/AbuseLogger.php, includes/EditRevUpdater.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.140"
+  },
+  {
+    "id": "CVE-2026-151274",
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Parser/Preprocessor.php, includes/Parser/Preprocessor_Hash.php, includes/parser/Preprocessor.php, includes/parser/Preprocessor_Hash.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:57.017"
+  },
+  {
+    "id": "CVE-2026-151273",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - FlaggedRevs Extension. This vulnerability is associated with program files extension.json, includes/api/FlaggedRevsApiHooks.php. This issue affects MediaWiki - FlaggedRevs Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.903"
+  },
+  {
+    "id": "CVE-2026-151272",
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - FlaggedRevs Extension. This vulnerability is associated with program files includes/business/RevisionReviewForm.php, includes/frontend/specialpages/actions/RevisionReview.php. This issue affects MediaWiki - FlaggedRevs Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.783"
+  },
+  {
+    "id": "CVE-2026-151271",
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/CheckUser/Pagers/CheckUserLogPager.php. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.663"
+  },
+  {
+    "id": "CVE-2026-151270",
+    "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Ballots/STVBallot.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.543"
+  },
+  {
+    "id": "CVE-2026-151269",
+    "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Ballots/ChooseBallot.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.423"
+  },
+  {
+    "id": "CVE-2026-151268",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files includes/Talliers/ElectionTallier.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.310"
+  },
+  {
+    "id": "CVE-2026-151267",
+    "description": "Allocation of Resources Without Limits or Throttling vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Services/TokenManager.php, src/Services/TokenQueryManager.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.187"
+  },
+  {
+    "id": "CVE-2026-151265",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/AbuseLogger.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:56.063"
+  },
+  {
+    "id": "CVE-2026-151264",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - GlobalBlocking Extension. This vulnerability is associated with program files extension.json, includes/Special/GlobalBlockListPager.php, includes/Special/SpecialGlobalBlockList.php. This issue affects MediaWiki - GlobalBlocking Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.947"
+  },
+  {
+    "id": "CVE-2026-151263",
+    "description": "Improper Authorization vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/GlobalContributions/GlobalContributionsPager.php. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.830"
+  },
+  {
+    "id": "CVE-2026-151262",
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files extension.json, src/GlobalContributions/CheckUserGlobalContributionsLookup.php, src/HookHandler/GlobalContributionsBlockHandler.php, src/HookHandler/GlobalContributionsGlobalBlockHandler.php. This issue affects MediaWiki - CheckUser Extension: 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.717"
+  },
+  {
+    "id": "CVE-2026-151261",
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Storage/EditResultBuilder.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.607"
+  },
+  {
+    "id": "CVE-2026-151260",
+    "description": "Improper Authorization vulnerability in Wikimedia Foundation MediaWiki - AntiSpoof Extension, MediaWiki - CentralAuth Extension. This vulnerability is associated with program files extension.json, i18n/en.json, i18n/qqq.json, includes/AntiSpoofPreAuthenticationProvider.php, includes/User/CentralAuthAntiSpoofManager.php. This issue affects MediaWiki - AntiSpoof Extension, MediaWiki - CentralAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.473"
+  },
+  {
+    "id": "CVE-2026-151259",
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/EditPage/Constraint/ImageRedirectConstraint.php, includes/editpage/Constraint/ImageRedirectConstraint.php. This issue affects MediaWiki: from 1.43.0 before 1.43.14, from 1.45.0 before 1.45.9, from 1.46.0 before 1.46.5, from 1.47.0 before 1.47.1.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.330"
+  },
+  {
+    "id": "CVE-2026-151258",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files cli/tally.php, extension.json, i18n/en.json, i18n/qqq.json, includes/Entities/Election.php, includes/Jobs/TallyElectionJob.php, includes/Pages/DumpPage.php, includes/Pages/ListPage.php, includes/Pages/ListPager.php, includes/Pages/MainElectionsPager.php, includes/Pages/TallyListPage.php, maintenance/TallyElection.php, modules/ext.securepoll.htmlform/page.list.js. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.207"
+  },
+  {
+    "id": "CVE-2026-151257",
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - CentralAuth Extension. This vulnerability is associated with program files extension.json, includes/Hooks/Handlers/BlockHookHandler.php. This issue affects MediaWiki - CentralAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:55.063"
+  },
+  {
+    "id": "CVE-2026-149931",
+    "description": "Incomplete list of disallowed inputs in the workflow script sandbox in Kiro Crew before 0.8.0 might allow a remote unauthenticated actor to run arbitrary commands as the account running the Kiro Crew gateway, outside the agent sandbox, via crafted content.\n\n\n\nTo remediate this issue, users should upgrade to Kiro Crew version 0.8.0 or later, then rotate the dashboard token signing key and any credentials accessible to the account running the gateway.",
+    "severity": "Critical",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:42.017"
+  },
+  {
+    "id": "CVE-2026-149930",
+    "description": "Improper neutralization of special elements used in an OS command in the external alias argument handling in AWS CLI before 1.46.3 and 2.x before 2.39.2 on Windows might allow a context-dependent actor to execute arbitrary commands with the privileges of the local user via a crafted alias argument.\n\n\n\nTo remediate this issue, users should upgrade to AWS CLI version 2.39.2 or 1.46.3 or later.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:41.813"
+  },
+  {
+    "id": "CVE-2026-149393",
+    "description": "Generation of Error Message Containing Sensitive Information Vulnerability in the SonicWall Email Security Capture ATP console allows a remote unauthenticated attacker to obtain Capture ATP component version information and backend error details.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:41.383"
+  },
+  {
+    "id": "CVE-2026-149392",
+    "description": "Missing Authentication for Critical Function Vulnerability in the SonicWall Email Security Capture ATP console allows a remote unauthenticated attacker to modify Capture ATP sample verdicts.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:41.227"
+  },
+  {
+    "id": "CVE-2026-149391",
+    "description": "Missing Authentication for Critical Function Vulnerability in the SonicWall Email Security Capture ATP console allows a remote unauthenticated attacker to access sensitive information.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:41.060"
+  },
+  {
+    "id": "CVE-2026-147463",
+    "description": "Observable timing discrepancy in the login handling of the middleware (auth.login_ex) in TrueNAS 25.04.1 through 25.10.9 and in TrueNAS 27.0 before 27.1.0 allows remote attackers to determine whether a username exists via the time the server takes to reject a login attempt. A login for a name that does not exist was rejected at once, while a login for an existing user was rejected only after the failed-login delay.",
+    "severity": "Medium",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:40.360"
+  },
+  {
+    "id": "CVE-2026-146800",
+    "description": "Joomla Extension - joomboost.com - Missing SSL certificate validation for font downloads in Easy Local Google Fonts plugin 1.0.0-6.0.1 - Downloads of fonts and style sheets did not validate the SSL certificate of the remote server.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.783"
+  },
+  {
+    "id": "CVE-2026-146799",
+    "description": "Joomla Extension - joomboost.com - Missing authorization and open redirect in clear cache task in Easy Local Google Fonts plugin 1.0.0-6.0.1 - The clear cache task lacked authorization and CSRF token checks and did not validate its return URL, allowing unauthenticated attackers to empty the font cache and to redirect visitors to external sites.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.660"
+  },
+  {
+    "id": "CVE-2026-146798",
+    "description": "Joomla Extension - joomboost.com - Server-side request forgery and storage of non-font files in Easy Local Google Fonts plugin 1.0.0-6.0.1 - Font and style sheet URLs found in the page content were downloaded and stored without restricting the host and the file type, allowing text in a page to make the server request arbitrary addresses and save the responses in the cache folder.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.540"
+  },
+  {
+    "id": "CVE-2026-146797",
+    "description": "Joomla Extension - extensionsforjoomla.com - External control of attachment path in guest chat in Vik Booking extension 1.0.0-1.18.23 - The guest chat send task built attachments from request data without path or file type checks, allowing arbitrary files of the site to be attached to the notification mail sent to the host or operator.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.427"
+  },
+  {
+    "id": "CVE-2026-146796",
+    "description": "Joomla Extension - extensionsforjoomla.com - Reflected XSS in order confirmation and price views in Vik Booking extension 1.0.0-1.18.23 - Keys of the split_stay request parameter and further request values were output without escaping in the oconfirm and showprc views.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.303"
+  },
+  {
+    "id": "CVE-2026-146795",
+    "description": "Joomla Extension - extensionsforjoomla.com - Missing authorization in saveoperator task in Vik Booking extension 1.0.0-1.18.23 - The administrator saveoperator task did not check the create permission, allowing backend users without that permission to add operators.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.180"
+  },
+  {
+    "id": "CVE-2026-146794",
+    "description": "Joomla Extension - extensionsforjoomla.com - Unauthenticated stored XSS in room day notes in Vik Booking extension 1.0.0-1.18.23 - The frontend add_roomdaynote task stored the note type without sanitization and without requiring an operator login, and the value was output in inline event handlers of administrator views.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:38.060"
+  },
+  {
+    "id": "CVE-2026-146793",
+    "description": "Joomla Extension - extensionsforjoomla.com - CSRF in invoke_report task in Vik Booking extension 1.0.0-1.18.23 - The administrator invoke_report task lacked a CSRF token check and allowed calling arbitrary public methods of a report object with request arguments, allowing attackers to truncate arbitrary writable files through a forged request of an administrator.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.933"
+  },
+  {
+    "id": "CVE-2026-146792",
+    "description": "Joomla Extension - extensionsforjoomla.com - Takeover of existing customer records in frontend booking in Vik Booking extension 1.0.0-1.18.23 - The frontend booking process matched existing customers by email address and a partial name comparison, allowing unauthenticated attackers who know the email address of a customer to overwrite the customer record, link it to their own account and view the bookings of that customer.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.807"
+  },
+  {
+    "id": "CVE-2026-146791",
+    "description": "Joomla Extension - extensionsforjoomla.com - Authentication bypass through predictable operator fingerprint cookie in Vik Booking extension 1.0.0-1.18.23 - The operator fingerprint cookie was derived from the operator id and email address only, allowing unauthenticated attackers who know the email address of an operator to sign in to the frontend operator area as that operator.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.673"
+  },
+  {
+    "id": "CVE-2026-146790",
+    "description": "Joomla Extension - joomlatools.com - Stored XSS in activity stream, select list labels and locked by names in Joomlatools Framework < 6.1.5 - Names in the activity stream, select list labels and locked by information were output without escaping.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.553"
+  },
+  {
+    "id": "CVE-2026-146789",
+    "description": "Joomla Extension - joomlatools.com - Unauthenticated path traversal in layout parameter in Joomlatools Framework < 6.1.5 - The layout validation was applied before the Joomla router restored the raw request value, allowing unauthenticated attackers on sites with search engine friendly URLs to load template files and HTML files outside of the intended layout directory.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.397"
+  },
+  {
+    "id": "CVE-2026-146788",
+    "description": "Joomla Extension - joomlatools.com - Missing authorization in document version revert in DOCman extension < 6.2.3 - Reverting a document to a previous version lacked an edit permission check.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.250"
+  },
+  {
+    "id": "CVE-2026-146787",
+    "description": "Joomla Extension - joomlatools.com - Incorrect authorization in delete own documents in DOCman extension < 6.2.3 - The delete own permission was evaluated using the edit own setting, allowing users to delete their own documents although deleting own documents is not permitted.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.120"
+  },
+  {
+    "id": "CVE-2026-146786",
+    "description": "Joomla Extension - joomlatools.com - Stored XSS in titles, author names and file extensions in DOCman extension < 6.2.3 - Category titles, document titles, author names and remote link extensions were output without escaping in administrator and frontend views.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:37.010"
+  },
+  {
+    "id": "CVE-2026-146785",
+    "description": "Joomla Extension - joomlatools.com - Stored XSS through uploaded HTML, XML and SVG files in DOCman extension < 6.2.3 - Uploaded HTML, XML and SVG files were served inline with their own content type, allowing users with upload permission to execute script code in the context of the site.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:36.890"
+  },
+  {
+    "id": "CVE-2026-146784",
+    "description": "Joomla Extension - joomlatools.com - Missing category restriction in document submit form in DOCman extension < 6.2.3 - The submit form accepted an arbitrary category from the request, allowing users with submit permission to add documents to categories they are not permitted to submit to.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:36.777"
+  },
+  {
+    "id": "CVE-2026-146779",
+    "description": "Joomla Extension - joomlatools.com - Exposure of unpublished guest-submitted documents in DOCman extension < 6.2.3 - Guests were treated as owners of all guest-submitted documents, allowing unauthenticated attackers to download unpublished guest submissions.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:36.660"
+  },
+  {
+    "id": "CVE-2026-146778",
+    "description": "Joomla Extension - joomlatools.com - Missing authorization in multi-document download in DOCman extension < 6.2.3 - The multi-document download did not check the download permission for each requested document, allowing unauthenticated attackers to download restricted documents if multi-download is enabled.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:36.543"
+  },
+  {
+    "id": "CVE-2026-146475",
+    "description": "Joomla Extension - joomlatools.com - Exposure of Connect token in frontend forms in DOCman extension < 6.2.3 - The Connect token was included in frontend document and category forms and was accepted for reading and overwriting images, downloading arbitrary documents and submitting scan results that trigger a server-side request to a user-supplied URL.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:36.093"
+  },
+  {
+    "id": "CVE-2026-146474",
+    "description": "Joomla Extension - joomlatools.com - Authentication bypass through document permalink tokens in DOCman extension < 6.2.3 - Document permalink tokens were signed with the same key as framework login tokens and used the document alias as subject, allowing users with create permission to obtain a token that signs in as another user by creating a document whose alias matches that username.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:35.977"
+  },
+  {
+    "id": "CVE-2026-145544",
+    "description": "Joomla Extension - joomlatools.com - Unauthenticated disclosure of logged content titles in linker endpoint in LOGman extension < 6.1.5 - The frontend linker endpoint lacked a permission check, allowing unauthenticated attackers to list the titles of logged content regardless of its access level.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:34.327"
+  },
+  {
+    "id": "CVE-2026-145543",
+    "description": "Joomla Extension - joomlatools.com - Authenticated SQL injection in plugin toggle in LOGman extension < 6.1.5 - The administrator configuration controller built an SQL query on the extensions table from request data without a permission check, allowing backend users with manage permission to inject SQL.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:34.217"
+  },
+  {
+    "id": "CVE-2026-145527",
+    "description": "Joomla Extension - joomlatools.com - Authorization bypass through partial user folder name comparison in FILEman extension < 6.1.5 - User folders were matched by name prefix, allowing authenticated users to access the folder of another user whose username starts with their own username.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:34.110"
+  },
+  {
+    "id": "CVE-2026-145526",
+    "description": "Joomla Extension - joomlatools.com - Exposure of login token to third-party document viewer in file preview in FILEman extension < 6.1.5 - The file preview passed a login token of the current user in the URL sent to an external document viewer service, exposing a credential that could be used to sign in as that user.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:33.990"
+  },
+  {
+    "id": "CVE-2026-145525",
+    "description": "Joomla Extension - joomlatools.com - Exposure of Connect token in frontend folder views in FILEman extension < 6.1.5 - The Connect token of the image editor was included in frontend folder views, allowing users with create permission to read and overwrite images and to download arbitrary files.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:33.870"
+  },
+  {
+    "id": "CVE-2026-145524",
+    "description": "Joomla Extension - joomlatools.com - Stored XSS through uploaded HTML, XML and SWF files in FILEman extension < 6.1.5 - Uploaded HTML, XML and SWF files were allowed by default and served inline with their own content type, allowing users with upload permission to execute script code in the context of the site.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:32.237"
+  },
+  {
+    "id": "CVE-2026-144192",
+    "description": "Joomla Extension - joomlatools.com - Missing authorization in copy, move, add and attachment actions in FILEman extension < 6.1.5 - Missing or incorrect permission checks for the copy, move and add actions and for attachments allowed unauthenticated attackers to copy, move and add files and to read attachments, and allowed authenticated users to add, edit or delete attachments.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:31.533"
+  },
+  {
+    "id": "CVE-2026-144191",
+    "description": "Joomla Extension - joomlatools.com - Unauthenticated file read across file containers in FILEman extension < 6.1.5 - The frontend permission check only excluded the thumbnail containers instead of restricting requests to the extension's own containers, allowing unauthenticated attackers to read files from other containers and from private folders of other users.",
+    "severity": "Unknown",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:31.413"
+  },
+  {
+    "id": "CVE-2026-128092",
+    "description": "In single-application-slot builds with MCUBOOT_VALIDATE_PRIMARY_SLOT_ONCE (CONFIG_BOOT_VALIDATE_SLOT0_ONCE), MCUboot caches a successful signature check in the primary slot trailer. If the magic is good and image_ok is set, boot_image_validate_once() skips bootutil_img_validate(). The serial recovery upload handler bs_upload() in boot/boot_serial/src/boot_serial.c stops an upload from writing the trailer magic, but it does not always clear the trailer before writing a new image to the primary slot.\n\nOn storage without explicit erase (CONFIG_MCUBOOT_STORAGE_WITHOUT_ERASE), boot_erase_region() does nothing, so the slot erase at the start of an upload leaves the trailer in place. With MCUBOOT_ERASE_PROGRESSIVELY on erasable flash, only the sectors covered by image data are erased, and since v2.3.0 single-slot builds no longer erase the trailer sector when the upload finishes. In both cases an unauthenticated serial recovery client can upload an arbitrary image smaller than the slot, and the magic and image_ok flags written when the previous, legitimately signed image was validated are left in place.\n\nAt the next boot, boot_image_validate_once() reads the stale marker and boots the unsigned image without checking its signature. This bypasses secure boot (image authenticity). It requires the non-default validate-once option together with serial recovery. The fix scrambles the trailer from boot_swap_info_off() to the end of the slot at the start of every upload.",
+    "severity": "High",
+    "tech": "Unknown",
+    "published": "2026-12-16T21:21:23.310"
+  },
+  {
     "id": "CVE-2026-85466",
     "description": "A flaw was found in quay-bridge-operator. A low-privileged tenant can exploit this by manipulating a Build object's annotation. This manipulation allows the operator to create an ImageStreamImport in a victim namespace, overwriting the victim's ImageStreamTag with an attacker-controlled image. This leads to a cross-tenant supply-chain compromise, where other deployments or builds referencing the overwritten tag will pull and run the malicious image.",
     "severity": "High",
@@ -4279,14 +5882,14 @@
   {
     "id": "CVE-2026-142566",
     "description": "Guest accesses starting within the emulated virtual IO-APIC MMIO window\nbut extending past its end will result in a NULL de-reference, crashing\nXen.\n\nUserspace guest accesses crossing any emulated MMIO boundary may crash\nthe VM.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T10:17:49.310"
   },
   {
     "id": "CVE-2026-142565",
     "description": "The shared info page of a domain belongs to Xen, and is only freed on\ndomain destruction.  An HVM or PVH guest can map the page into its physical\naddress space and then release it again using XENMEM_decrease_reservation.\nThis drops the only reference held on the page, while Xen keeps using it.\n\nWhen a soft reset is then performed on the domain, Xen attempts to take\na temporary reference on the shared info page.  It fails to notice that\nno reference could be obtained, and drops one regardless.  The reference\ncount underflows, corrupting the state recorded for the page, and Xen\nhits a BUG() check when the page is freed as part of destroying the\ndomain.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-16T10:17:49.203"
   },
@@ -4300,7 +5903,7 @@
   {
     "id": "CVE-2026-142561",
     "description": "Xen Page Table Isolation (XPTI) was introduced to mitigate the Meltdown\nvulnerability (XSA-254, CVE-2017-5754).  When XPTI is active 64-bit PV\nguests run on minimal page tables, to prevent them from obtaining\ninformation pertaining to other guests by way of speculation.  However,\nthe current logic fails to hide the map-cache holding transient mappings\nof pages with varying ownership.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T10:17:48.993"
   },
@@ -4356,7 +5959,7 @@
   {
     "id": "CVE-2026-119785",
     "description": "Xenstore-stubdom uses xen-9pfsd as a file backend during live update.\nFor writing data, xen-9pfsd is using memcpy() to copy the data to be\nwritten with potentially overlapping source and destination areas.  This\nis undefined behavior for memcpy().",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T10:17:47.680"
   },
@@ -5595,7 +7198,7 @@
   {
     "id": "CVE-2026-151127",
     "description": "Net::SAML2 versions from 0.86 before 0.90 for Perl allow SAML authentication bypass via a forged Assertion inside the Signature element of a signed Response.\n\nThe enveloped-signature transform removes the Signature element before the digest is computed, so nothing inside it is signed. new_from_xml takes the first Assertion in document order under the signed Response, including one inside its Signature, such as in a ds:Object.\n\nAn attacker holding one Response signed by the IdP can add an Assertion to its Signature and authenticate as any user.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-16T03:17:55.440"
   },
@@ -5693,14 +7296,14 @@
   {
     "id": "CVE-2026-153330",
     "description": "UI misrepresentation in Autofill in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process and leveraged social engineering to spoof UI elements via a crafted HTML page. (Chromium security severity: Low)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:24:01.023"
   },
   {
     "id": "CVE-2026-153329",
     "description": "Improper state validation in FileSystem in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:24:00.900"
   },
@@ -5735,7 +7338,7 @@
   {
     "id": "CVE-2026-153324",
     "description": "Type confusion in Tint in Google Chrome on on Android prior to 159.0.8154.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:24:00.253"
   },
@@ -5770,7 +7373,7 @@
   {
     "id": "CVE-2026-153319",
     "description": "Missing authorization in Navigation in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to bypass site isolation via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:59.633"
   },
@@ -5784,7 +7387,7 @@
   {
     "id": "CVE-2026-153317",
     "description": "Uninitialized resource in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:59.397"
   },
@@ -5840,7 +7443,7 @@
   {
     "id": "CVE-2026-153309",
     "description": "UI misrepresentation in Payments in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to spoof UI elements via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:58.430"
   },
@@ -5868,14 +7471,14 @@
   {
     "id": "CVE-2026-153305",
     "description": "Out of bounds read in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:57.930"
   },
   {
     "id": "CVE-2026-153304",
     "description": "Improper input validation in CustomTabs in Google Chrome on on Android prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to bypass site isolation via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:57.810"
   },
@@ -5952,7 +7555,7 @@
   {
     "id": "CVE-2026-153293",
     "description": "Incomplete cleanup in GuestView in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:56.380"
   },
@@ -5973,7 +7576,7 @@
   {
     "id": "CVE-2026-153290",
     "description": "Uninitialized resource in Dawn in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:56.027"
   },
@@ -5987,7 +7590,7 @@
   {
     "id": "CVE-2026-153288",
     "description": "Improper state validation in History in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:55.787"
   },
@@ -6064,14 +7667,14 @@
   {
     "id": "CVE-2026-153277",
     "description": "Incorrect authorization in TrustedWebActivities in Google Chrome on on Android prior to 159.0.8154.107 allowed a local attacker to bypass system access restrictions via a co-installed app. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:54.390"
   },
   {
     "id": "CVE-2026-153276",
     "description": "Uninitialized resource in Dawn in Google Chrome on on Android prior to 159.0.8154.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:54.267"
   },
@@ -6099,7 +7702,7 @@
   {
     "id": "CVE-2026-153272",
     "description": "Incorrect authorization in PDF in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to bypass system access restrictions via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:53.790"
   },
@@ -6155,7 +7758,7 @@
   {
     "id": "CVE-2026-153264",
     "description": "Race condition in Editing in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:52.803"
   },
@@ -6169,7 +7772,7 @@
   {
     "id": "CVE-2026-153262",
     "description": "Incorrect authorization in Loader in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:52.550"
   },
@@ -6204,7 +7807,7 @@
   {
     "id": "CVE-2026-153257",
     "description": "Incomplete cleanup in PDF in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:51.950"
   },
@@ -6477,7 +8080,7 @@
   {
     "id": "CVE-2026-153218",
     "description": "Non-equivalent data transformation in WebSQL in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to bypass web origin policy via a crafted HTML page. (Chromium security severity: Low)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:47.260"
   },
@@ -6505,21 +8108,21 @@
   {
     "id": "CVE-2026-153214",
     "description": "Incorrect authorization in Bindings in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:46.680"
   },
   {
     "id": "CVE-2026-153213",
     "description": "Improper initialization in Simple in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:46.530"
   },
   {
     "id": "CVE-2026-153212",
     "description": "Uninitialized resource in ServiceWorker in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:46.363"
   },
@@ -6568,7 +8171,7 @@
   {
     "id": "CVE-2026-153205",
     "description": "Incorrect authorization in Workers in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:45.520"
   },
@@ -6701,7 +8304,7 @@
   {
     "id": "CVE-2026-153186",
     "description": "Race condition in Bindings in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:43.130"
   },
@@ -6918,7 +8521,7 @@
   {
     "id": "CVE-2026-153155",
     "description": "Missing authorization in Core in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to bypass site isolation via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:39.473"
   },
@@ -7051,14 +8654,14 @@
   {
     "id": "CVE-2026-153136",
     "description": "Uninitialized resource in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:37.150"
   },
   {
     "id": "CVE-2026-153135",
     "description": "Improper privilege management in Workers in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:37.033"
   },
@@ -7156,7 +8759,7 @@
   {
     "id": "CVE-2026-153121",
     "description": "Improper input validation in WebView in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass site isolation via a crafted HTML page. (Chromium security severity: High)",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-16T00:23:35.277"
   },
@@ -7912,105 +9515,105 @@
   {
     "id": "CVE-2026-149865",
     "description": "Cookie::Jar versions before 0.5.0 for Perl accept a Domain attribute for another registrable domain because its dots are matched as regex wildcards.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nextract accepts a Domain attribute when the request host ends with it, but interpolates the attribute into the regular expression unescaped, so each dot matches any character. A response from www.bank-co.uk with Domain=bank.co.uk passes the check.\n\nA site whose host name differs from another domain only at a dot position can set cookies that the jar sends to that domain.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:54.100"
   },
   {
     "id": "CVE-2026-149864",
     "description": "Cookie::Jar versions before 0.5.0 for Perl allow any server to set cookies for another host via a Host header in its response.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nextract takes the host that a Set-Cookie header belongs to from a Host header in the response, then from the request's Host header, and only then from the request URI. The Domain attribute check and the host-only scope are applied to that host.\n\nA server the client contacts can add a Host header naming another site, and the jar stores its cookies for that site and sends them there.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:54.007"
   },
   {
     "id": "CVE-2026-149863",
     "description": "Cookie::Jar versions before 0.5.0 for Perl leave a readable copy of the browser cookie database in the temporary directory when load_as_mozilla uses the sqlite3 binary.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nload_as_mozilla first copies the browser's cookie database to a new file in the system temporary directory, created with default permissions. The copy is removed only after a successful read through DBI. It is left in place when the sqlite3 command-line program is used or the DBI read fails.\n\nOther local users can read the importing user's browser cookies from the copy, even when the original database is private.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.903"
   },
   {
     "id": "CVE-2026-149862",
     "description": "Cookie::Jar versions before 0.5.0 for Perl discard every cookie in a request when the Cookie header contains a cookie named 0.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nfetch creates a cookie for each pair in the Cookie header and returns an error if one cannot be made. A name is rejected when it is false in Perl, so a cookie named 0 fails and fetch returns no cookies.\n\nA site that can set a cookie for the parent domain, such as a sibling subdomain, can make the application see none of a user's cookies until that cookie expires.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.800"
   },
   {
     "id": "CVE-2026-149861",
     "description": "Cookie versions before 0.5.0 for Perl allow cookie attribute injection via path and domain, and HTTP header injection via same_site.\n\nCookie represents an HTTP cookie, with optional signing or encryption of its value.\n\nas_string writes the domain and path into the Set-Cookie value without validation, so a \";\" in either adds attributes. It accepts a same_site value that only starts with lax, strict or none, so the rest of the value, line breaks included, is written too. The uri method copies a URL's path into path unchanged.\n\nAn attacker who can influence these fields can retarget the cookie, for example by adding a Domain attribute, or add response headers through same_site.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.670"
   },
   {
     "id": "CVE-2026-149860",
     "description": "Cookie::Domain versions before 0.5.0 for Perl load the public suffix list from a cache file in the shared temporary directory without checking its owner.\n\nCookie::Domain looks up domain names in the Public Suffix List.\n\nThe public suffix list is cached in public_suffix.json in the system temporary directory. load uses that file whenever it exists, without checking its owner or permissions, and judges its age from a timestamp inside the file. Cookie::Jar consults the list to decide which Domain attributes to accept.\n\nA local user who creates the file first controls the list for every other user. Removing a suffix such as co.uk makes their jars accept a cookie for that whole suffix and send it to unrelated sites.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.533"
   },
   {
     "id": "CVE-2026-149859",
     "description": "Cookie::Jar versions before 0.5.0 for Perl import a cookie under another domain when load_as_mozilla uses the sqlite3 binary and a value contains a \"|\".\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nWhen load_as_mozilla reads the browser database through the sqlite3 command-line program, it asks for \"|\" as the column separator and splits each output line on it. A \"|\" inside a cookie value shifts the columns that follow, so the rest of the value is read as the host, path and other fields. This path is used when the sqlite option is given or the DBI path fails.\n\nA site whose cookie is in the imported database can add a cookie for another domain to the jar, which then sends it there.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.403"
   },
   {
     "id": "CVE-2026-149858",
     "description": "Cookie::Jar versions before 0.5.0 for Perl allow a site to plant cookies for other domains via line breaks in cookie values written by save_as_lwp.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nextract URI-decodes cookie values, so %0A becomes a line break. save_as_lwp writes the value without escaping it, and load_as_lwp reads every line starting with Set-Cookie3 as a cookie record. A value containing a line break followed by a Set-Cookie3 line adds a record with any domain.\n\nAfter the jar is saved in LWP format and reloaded, it sends the attacker's cookie to the other site.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.313"
   },
   {
     "id": "CVE-2026-149857",
     "description": "Cookie::Jar versions before 0.5.0 for Perl allow SQL and command injection via cookie values when save_as_mozilla uses the sqlite3 binary.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nWhen save_as_mozilla writes through the sqlite3 command-line program, it formats each cookie's name, value, host and path into an SQL script without quoting. Cookie values are URI-decoded when received, so a value can close the INSERT statement and add a line with a sqlite3 dot-command such as .shell. This path is used when the sqlite option is given or the DBI path fails. The DBI path binds parameters and is not affected.\n\nA site that sets a cookie in the jar can run arbitrary commands as the user saving it.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.210"
   },
   {
     "id": "CVE-2026-149856",
     "description": "Cookie::Jar versions before 0.5.0 for Perl send cookies set without a Domain attribute to every host under the same registrable domain.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nWhen a Set-Cookie header has no Domain attribute, extract stores the cookie under the registrable domain of the request host. add_request_header then sends it to any host with that registrable domain, and a cookie of the same name from such a host replaces it. RFC 6265 limits such a cookie to the host that set it.\n\nA sibling host receives the cookies of other hosts under the same registrable domain, including Secure and HttpOnly ones, and can overwrite them.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.117"
   },
   {
     "id": "CVE-2026-149855",
     "description": "Cookie::Jar versions before 0.5.0 for Perl write cookies to disk unencrypted when autosaving a jar created with encrypt enabled.\n\nCookie::Jar is a cookie jar for HTTP servers and clients.\n\nA jar created with a file and the encrypt option saves itself when it is destroyed. The automatic save passes the algorithm and key but not the encrypt option, which defaults to off, so the file is written as plain text. The automatic load does not decrypt either, so the plain file reloads without error.\n\nCookies the application chose to store encrypted can be read by anyone who can read the jar file or its backups.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:53.017"
   },
   {
     "id": "CVE-2026-149854",
     "description": "Cookie versions before 0.5.0 for Perl send a cookie value unencrypted when both sign and encrypt are enabled.\n\nCookie represents an HTTP cookie, with optional signing or encryption of its value.\n\nas_string checks the sign option first and the encrypt option only otherwise. With both set, the value is emitted in cleartext with a signature appended, and no warning is given.\n\nA value the application meant to encrypt is readable by the client and by anything that records the Set-Cookie header.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:52.917"
   },
   {
     "id": "CVE-2026-149853",
     "description": "Cookie versions before 0.5.0 for Perl encrypt cookie values without authentication, allowing a client to alter the decrypted value.\n\nCookie represents an HTTP cookie, with optional signing or encryption of its value.\n\nWith encrypt enabled, as_string emits the CBC ciphertext with no integrity check, and decrypt returns whatever the ciphertext decrypts to. Only a padding error is detected. Flipping bits in one ciphertext block changes the same bits in the next plaintext block.\n\nA client who knows the layout of its own cookie value can change part of it without the key, for example a role or a user ID.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:52.797"
   },
   {
     "id": "CVE-2026-149852",
     "description": "Cookie versions before 0.5.0 for Perl encrypt cookie values with a key and IV reduced to 16 possible values each.\n\nCookie represents an HTTP cookie, with optional signing or encryption of its value.\n\nThe encryption key and IV are built with pack('H' x N, ...), which takes one list item per H. Only four bits derived from the first byte of the key are used and the remaining bytes are zero, and likewise for the IV, so every key becomes one of 16 and every IV one of 16. The same construction keys encrypted jar files in Cookie::Jar.\n\nAn attacker who sees one encrypted cookie can recover its value in at most 256 trial decryptions, and can encrypt chosen values that decrypt returns.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:52.700"
   },
   {
     "id": "CVE-2026-149851",
     "description": "Cookie versions before 0.5.0 for Perl strip the __Host- and __Secure- prefixes from cookie names, removing the protection they provide.\n\nCookie represents an HTTP cookie, with optional signing or encryption of its value.\n\nThe name setter removes a leading __Secure- or __Host- from the name and sets the Secure attribute, plus a default Path of / for __Host-. A cookie created as __Host-sid is sent to the browser as sid, so the browser does not apply the prefix rules. A received __Host-sid cookie is stored as sid.\n\nA cookie the application meant to protect with a prefix can be overwritten from a sibling subdomain, and the application cannot tell a prefixed cookie from an unprefixed one of the same name.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-15T22:19:52.600"
   },
@@ -14128,7 +15731,7 @@
   {
     "id": "CVE-2026-145436",
     "description": "An authorization issue was addressed with improved state management. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to capture a user's screen.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:56.687"
   },
@@ -14149,7 +15752,7 @@
   {
     "id": "CVE-2026-145426",
     "description": "An out-of-bounds write issue was addressed with improved input validation. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3. An app may be able to cause unexpected system termination or write kernel memory.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:56.373"
   },
@@ -14177,7 +15780,7 @@
   {
     "id": "CVE-2026-145420",
     "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3. An app may be able to cause unexpected process termination or disclose process memory.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:55.943"
   },
@@ -14198,7 +15801,7 @@
   {
     "id": "CVE-2026-145416",
     "description": "A logic issue was addressed with improved state management. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Maliciously crafted web content may violate iframe sandboxing policy.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:55.647"
   },
@@ -14219,7 +15822,7 @@
   {
     "id": "CVE-2026-145411",
     "description": "An authorization issue was addressed with improved entitlement checks. This issue is fixed in macOS Golden Gate 27.3. A sandboxed app may be able to access the System Keychain.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:55.310"
   },
@@ -14240,7 +15843,7 @@
   {
     "id": "CVE-2026-145407",
     "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to an unexpected process crash.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:54.990"
   },
@@ -14254,7 +15857,7 @@
   {
     "id": "CVE-2026-145405",
     "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to an unexpected process crash.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:54.777"
   },
@@ -14282,7 +15885,7 @@
   {
     "id": "CVE-2026-145401",
     "description": "A logic issue was addressed with improved validation. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. An unprivileged app may be able to log keystrokes in other apps including those using secure input mode.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:54.307"
   },
@@ -14296,7 +15899,7 @@
   {
     "id": "CVE-2026-145399",
     "description": "A buffer overflow was addressed with improved bounds checking. This issue is fixed in iOS 27.3 and iPadOS 27.3. A remote attacker may be able to cause unexpected application termination or heap corruption.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:54.093"
   },
@@ -14331,7 +15934,7 @@
   {
     "id": "CVE-2026-145392",
     "description": "An out-of-bounds access issue was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Mounting a maliciously crafted disk image may cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:53.423"
   },
@@ -14345,14 +15948,14 @@
   {
     "id": "CVE-2026-145390",
     "description": "An integer overflow was addressed with improved input validation. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Mounting a maliciously crafted disk image may cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:53.213"
   },
   {
     "id": "CVE-2026-145389",
     "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Connecting to a malicious Xsan server may cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:53.103"
   },
@@ -14373,14 +15976,14 @@
   {
     "id": "CVE-2026-145385",
     "description": "A buffer overflow was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. A malicious app may be able to break out of its sandbox.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:52.793"
   },
   {
     "id": "CVE-2026-145383",
     "description": "An authorization issue was addressed with improved state management. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. An app may be able to read sensitive location information.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:52.690"
   },
@@ -14401,14 +16004,14 @@
   {
     "id": "CVE-2026-145379",
     "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. An app may be able to cause unexpected system termination.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:52.377"
   },
   {
     "id": "CVE-2026-145378",
     "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Mounting a maliciously crafted disk image may cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:52.270"
   },
@@ -14422,14 +16025,14 @@
   {
     "id": "CVE-2026-145376",
     "description": "An integer overflow was addressed with improved input validation. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. An app may be able to cause unexpected system termination.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:52.060"
   },
   {
     "id": "CVE-2026-145375",
     "description": "A race condition was addressed with improved checks. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. A malicious app may be able to delete files for which it does not have privileges.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:51.937"
   },
@@ -14464,7 +16067,7 @@
   {
     "id": "CVE-2026-132557",
     "description": "An integer overflow was addressed with improved input validation. This issue is fixed in iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.2, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to cause unexpected system termination or read kernel memory.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:39.710"
   },
@@ -14478,7 +16081,7 @@
   {
     "id": "CVE-2026-132555",
     "description": "A use after free issue was addressed with improved memory management. This issue is fixed in iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to cause unexpected system termination.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:39.440"
   },
@@ -14513,28 +16116,28 @@
   {
     "id": "CVE-2026-132549",
     "description": "A permissions issue was addressed with improved path validation. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. Extracting a maliciously crafted archive may lead to unexpected modification of file permissions.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:38.710"
   },
   {
     "id": "CVE-2026-132548",
     "description": "An authorization issue was addressed with additional entitlement checks. This issue is fixed in iOS 27.3 and iPadOS 27.3. An app may be able to unexpectedly leak a user's credentials.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:38.600"
   },
   {
     "id": "CVE-2026-132547",
     "description": "This issue was addressed with improved authentication. This issue is fixed in iOS 27.3 and iPadOS 27.3. An attacker in a privileged network position may be able to intercept and alter network traffic.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:38.483"
   },
   {
     "id": "CVE-2026-132546",
     "description": "This issue was addressed with improved state management. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3. A remote attacker may be able to cause unexpected app termination.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:38.363"
   },
@@ -14562,14 +16165,14 @@
   {
     "id": "CVE-2026-132541",
     "description": "A session management issue was addressed with improved checks. This issue is fixed in iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, visionOS 27.3. An app may be able to fingerprint the user.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:37.713"
   },
   {
     "id": "CVE-2026-132539",
     "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3. A malicious USB device may be able to cause unexpected system termination or read kernel memory.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:37.600"
   },
@@ -14583,14 +16186,14 @@
   {
     "id": "CVE-2026-132534",
     "description": "A race condition was addressed with improved state handling. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. A remote attacker may be able to cause unexpected system termination.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:37.367"
   },
   {
     "id": "CVE-2026-132533",
     "description": "A stack overflow was addressed with improved input validation. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. An app may be able to cause unexpected system termination.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:37.230"
   },
@@ -14604,7 +16207,7 @@
   {
     "id": "CVE-2026-132530",
     "description": "A memory initialization issue was addressed with improved memory handling. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted image may result in disclosure of process memory.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:36.977"
   },
@@ -14814,21 +16417,21 @@
   {
     "id": "CVE-2026-132480",
     "description": "A certificate validation issue was addressed with improved certificate validation. This issue is fixed in macOS Golden Gate 27.3. An attacker in a privileged network position may intercept SSL/TLS connections.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:33.563"
   },
   {
     "id": "CVE-2026-132477",
     "description": "An authentication issue was addressed with improved state management. This issue is fixed in macOS Golden Gate 27.3. An attacker on the network may be able to authenticate to Remote Management without valid credentials.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:33.457"
   },
   {
     "id": "CVE-2026-132474",
     "description": "A configuration issue was addressed with additional restrictions. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Authentication credentials may be sent to a server on another origin.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:33.350"
   },
@@ -14849,28 +16452,28 @@
   {
     "id": "CVE-2026-132470",
     "description": "A memory initialization issue was addressed with improved memory handling. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to disclose kernel memory.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:32.883"
   },
   {
     "id": "CVE-2026-132467",
     "description": "A heap buffer overflow was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to cause unexpected system termination or corrupt process memory.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:32.767"
   },
   {
     "id": "CVE-2026-132466",
     "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, visionOS 27.3. A malicious app may be able to break out of its sandbox.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:32.657"
   },
   {
     "id": "CVE-2026-132465",
     "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to cause unexpected system termination.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:32.533"
   },
@@ -14884,14 +16487,14 @@
   {
     "id": "CVE-2026-132463",
     "description": "A double free issue was addressed with improved memory management. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. A remote attacker may be able to cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:32.317"
   },
   {
     "id": "CVE-2026-132460",
     "description": "An integer underflow was addressed with improved memory handling. This issue is fixed in iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. A remote attacker may be able to cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "Critical",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:32.210"
   },
@@ -14926,35 +16529,35 @@
   {
     "id": "CVE-2026-132454",
     "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3. Mounting a maliciously crafted disk image may cause unexpected system termination or corrupt kernel memory.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:31.637"
   },
   {
     "id": "CVE-2026-132453",
     "description": "This issue was addressed with improved validation of symlinks. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. A remote attacker may be able to overwrite existing files.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:31.493"
   },
   {
     "id": "CVE-2026-132452",
     "description": "A logic issue was addressed with improved checks. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may disclose sensitive user information.",
-    "severity": "Unknown",
+    "severity": "Medium",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:31.353"
   },
   {
     "id": "CVE-2026-132450",
     "description": "An authorization issue was addressed with improved state management. This issue is fixed in iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. A shortcut may be able to use sensitive data with certain actions without prompting the user.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:31.247"
   },
   {
     "id": "CVE-2026-132448",
     "description": "This issue was addressed with improved checks to prevent unauthorized actions. This issue is fixed in macOS Golden Gate 27.3. An app may gain unauthorized access to Bluetooth.",
-    "severity": "Unknown",
+    "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T22:18:31.133"
   },
@@ -19206,166 +20809,5 @@
     "severity": "High",
     "tech": "Unknown",
     "published": "2026-12-14T00:17:47.153"
-  },
-  {
-    "id": "CVE-2026-151084",
-    "description": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags.\n\nImage::ExifTool reads and writes meta information.\n\nGetValue treats a hash value of any tag with a ValueConv as the tags a Composite tag requires, and calls itself on each entry. An entry that is itself a hash is taken as tag information, and its ValueConv string is passed to eval. With the Struct option set, the JSON reader stores a JSON object as such a hash, and the AdjustmentsSettingsStatisticsLightMap tag has a ValueConv. A JPEG can carry the JSON in EXIF tag 0x9999 (XiaomiSettings).\n\nSetNewValuesFromFile, which serves exiftool -tagsFromFile and tag redirections, enables Struct by default.\n\nAn attacker who supplies an image or JSON file can run arbitrary Perl code as the user who copies its tags or reads it with the Struct option.",
-    "severity": "Critical",
-    "tech": "Unknown",
-    "published": "2026-12-13T23:18:12.040"
-  },
-  {
-    "id": "CVE-2026-150771",
-    "description": "A weakness has been identified in whiteguo233 OpenBiliClaw up to 0.3.228. The impacted element is the function bilibili_auth_export of the file src/openbiliclaw/api/app.py of the component API. This manipulation causes missing authentication. The attack may be initiated remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 0.3.229 is sufficient to resolve this issue. Patch name: be26764283f00ee928b84fd70e1dcb98615b19f2. You should upgrade the affected component.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T23:18:11.790"
-  },
-  {
-    "id": "CVE-2026-150770",
-    "description": "A security flaw has been discovered in EKKOLearnAI ekko-studio up to 0.8.41. The affected element is the function bootstrapDefaultSuperAdmin of the file packages/server/src/modules/studio/repositories/users-store.ts of the component Studio Authentication. The manipulation results in hard-coded credentials. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T23:18:11.520"
-  },
-  {
-    "id": "CVE-2026-150769",
-    "description": "A vulnerability was identified in samanhappy MCPHub up to 1.3.1. Impacted is the function resolveBetterAuthUser of the file src/services/betterAuthSession.ts of the component Better Auth SSO Session Resolution. The manipulation leads to improper authentication. The attack can be initiated remotely. The exploit is publicly available and might be used. Upgrading to version 1.3.2 is recommended to address this issue. The identifier of the patch is 318ae22b5e2fe6125807bc784743eacdd36a0de8. Upgrading the affected component is advised.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T23:18:11.243"
-  },
-  {
-    "id": "CVE-2026-150768",
-    "description": "A vulnerability was determined in Aklivity Zilla 2.6.0/2.7.1/2.8.4. This issue affects the function enterQualified_name of the file incubator/binding-pgsql/src/main/java/io/aklivity/zilla/runtime/binding/pgsql/parser/listener/SqlCreateZtableTopicListener.java of the component binding-risingwave. Executing a manipulation can lead to sql injection. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T23:18:10.993"
-  },
-  {
-    "id": "CVE-2026-150767",
-    "description": "A vulnerability was found in C4illin ConvertX up to 0.20.0. This vulnerability affects unknown code of the file src/services/user.ts. Performing a manipulation results in hard-coded credentials. It is possible to initiate the attack remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T22:17:43.780"
-  },
-  {
-    "id": "CVE-2026-150757",
-    "description": "A vulnerability has been found in Ali Irani Auto Upload Images up to 3.4.1. This affects the function isHostSafe of the file src/ImageUploader.php. Such manipulation leads to server-side request forgery. The attack may be performed from remote. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T22:17:43.530"
-  },
-  {
-    "id": "CVE-2026-150756",
-    "description": "A flaw has been found in ggml-org whisper.cpp up to 1.9.6. Affected by this issue is the function whisper_encode_internal of the file src/whisper.cpp of the component whisper-server. This manipulation of the argument offset_t causes out-of-bounds read. The attack is possible to be carried out remotely. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T22:17:43.270"
-  },
-  {
-    "id": "CVE-2026-150755",
-    "description": "A vulnerability was detected in aligungr UERANSIM 3.3.0/3.4.0. Affected by this vulnerability is the function extractSliceInfoAndModifyPdu of the file src/gnb/ngap/nas.cpp. The manipulation results in uncaught exception. The attack can be executed remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T22:17:43.010"
-  },
-  {
-    "id": "CVE-2026-150754",
-    "description": "A security vulnerability has been detected in HumHub cfiles up to 0.19.2. Affected is an unknown function of the file views/move/directory_tree_item.php of the component Files Move Dialog. The manipulation of the argument Title leads to cross site scripting. Remote exploitation of the attack is possible. Upgrading to version 0.19.3 is able to address this issue. The identifier of the patch is 123cc41397a97c91b9aefcceb42b0490b1dd37aa. It is advisable to upgrade the affected component.",
-    "severity": "Low",
-    "tech": "Unknown",
-    "published": "2026-12-13T21:17:41.837"
-  },
-  {
-    "id": "CVE-2026-150753",
-    "description": "A weakness has been identified in Youseries UReport up to 2.2.9. This impacts the function buildStyle of the file ureport2-core/src/main/java/com/bstek/ureport/definition/ReportDefinition.java. Executing a manipulation of the argument font-family can lead to cross site scripting. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Low",
-    "tech": "Unknown",
-    "published": "2026-12-13T21:17:41.553"
-  },
-  {
-    "id": "CVE-2026-150751",
-    "description": "A security flaw has been discovered in 2017YANR02 CubeRoot up to a6d0a81e16cbbd27b1b2def8390b2eec2b0fe412. This affects the function signSocialState of the file core/apps/api/src/utils/social_login.ts of the component Social OAuth Account Linking. Performing a manipulation of the argument state results in cross-site request forgery. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks. The patch is named c0ca3a01cbd6977c53d13c66054fe2e725d66d79. It is suggested to install a patch to address this issue.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T21:17:41.273"
-  },
-  {
-    "id": "CVE-2026-150750",
-    "description": "A vulnerability was identified in zhangbw409 library_manager_system f6c9d9c96bf5d2a32ef741daeaa29d80e6db166b/56514767a5207caf5e04c2cea379dfaa8cb5f00b. The impacted element is the function adminLogin of the file src/main/java/com/zbw/controller/AdminController.java. Such manipulation leads to session fixiation. The attack can be launched remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T21:17:41.013"
-  },
-  {
-    "id": "CVE-2026-150749",
-    "description": "A vulnerability was determined in zhangbw409 library_manager_system f6c9d9c96bf5d2a32ef741daeaa29d80e6db166b/56514767a5207caf5e04c2cea379dfaa8cb5f00b. The affected element is the function findAllBookCategory of the file src/main/resources/static/scripts/admin/showBooks.js of the component Admin Book Category Management. This manipulation of the argument categoryName causes cross site scripting. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T20:17:42.070"
-  },
-  {
-    "id": "CVE-2026-150748",
-    "description": "A vulnerability was found in zhangbw409 library_manager_system f6c9d9c96bf5d2a32ef741daeaa29d80e6db166b/56514767a5207caf5e04c2cea379dfaa8cb5f00b. Impacted is the function updateAdmin of the file src/main/java/com/zbw/controller/AdminController.java. The manipulation results in cross-site request forgery. It is possible to launch the attack remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T20:17:41.810"
-  },
-  {
-    "id": "CVE-2026-150747",
-    "description": "A vulnerability has been found in pyrogram 2.0.106. This issue affects the function download_media of the file pyrogram/methods/messages/download_media.py of the component methods/messages/download_media. The manipulation of the argument file_name leads to path traversal. It is possible to initiate the attack remotely. This vulnerability only affects products that are no longer supported by the maintainer.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T20:17:41.497"
-  },
-  {
-    "id": "CVE-2026-150746",
-    "description": "A vulnerability was detected in itsourcecode Laundry Management System 1.0. This affects an unknown part of the file /manage_inv.php. Performing a manipulation of the argument ID results in sql injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T20:17:40.320"
-  },
-  {
-    "id": "CVE-2026-151097",
-    "description": "MagnusBilling 7 through 7.8.5.9 and 8 through 8.0.0.27 contains a missing authorization vulnerability in the DID Destination module that allows authenticated client accounts to inject Asterisk dialplan by setting the free-text context field. Attackers can store dialplan calling System() in extensions_magnus_did.conf and call their own DID to execute operating system commands as the asterisk user and read database credentials.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T19:17:53.760"
-  },
-  {
-    "id": "CVE-2026-151096",
-    "description": "MagnusBilling 7 through 7.8.5.9 and 8 through 8.0.0.27 contains a CRLF injection vulnerability that allows authenticated client accounts to execute operating system commands via unfiltered voicemail display names. Attackers can embed CRLF characters in their account firstname or lastname, which AsteriskAccess::generateSipPeers() writes into voicemail_magnus.conf, adding an externnotify command that runs through /bin/sh as the asterisk user when voicemail is left.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T19:17:53.570"
-  },
-  {
-    "id": "CVE-2026-150745",
-    "description": "A security vulnerability has been detected in hua1995116 webchat up to 2.2.0. Affected by this issue is some unknown functionality of the file config/jwt.js of the component JWT Authentication. Such manipulation leads to use of hard-coded cryptographic key\r . The attack can be executed remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
-    "severity": "High",
-    "tech": "Unknown",
-    "published": "2026-12-13T19:17:53.163"
-  },
-  {
-    "id": "CVE-2026-150744",
-    "description": "A weakness has been identified in verot class.upload.php up to 1.1.2/2.1.6. Affected by this vulnerability is the function init of the file src/class.upload.php of the component SVG Handler. This manipulation causes cross site scripting. Remote exploitation of the attack is possible. The exploit has been made available to the public and could be used for attacks. Upgrading to version 1.1.3 and 2.1.7 addresses this issue. Patch name: b26bbd54114537bc21671fe570cc4077b086c483. Upgrading the affected component is recommended.",
-    "severity": "Low",
-    "tech": "Unknown",
-    "published": "2026-12-13T19:17:52.907"
-  },
-  {
-    "id": "CVE-2026-150743",
-    "description": "A security flaw has been discovered in Artifex MuJS up to 1.3.11. Affected is the function itflatten of the file jsproperty.c. The manipulation results in uncontrolled recursion. The attack may be launched remotely. The patch is identified as e9090f1829b31d4d89ea2536a67ac39cf31dba68. Applying a patch is advised to resolve this issue.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T19:17:52.630"
-  },
-  {
-    "id": "CVE-2026-150742",
-    "description": "A vulnerability was identified in Shinobi-Systems Shinobi up to 2.0.0. This impacts an unknown function in the library libs/socketio.js of the component Socket.IO Live-Stream Subscription Handlers. The manipulation of the argument ID leads to missing authorization. The attack may be initiated remotely. The exploit is publicly available and might be used. The identifier of the patch is b5ad2a54eaa86d1a580e35224064a9379ebd6afc. It is recommended to apply a patch to fix this issue.",
-    "severity": "Medium",
-    "tech": "Unknown",
-    "published": "2026-12-13T19:17:52.373"
   }
 ]
